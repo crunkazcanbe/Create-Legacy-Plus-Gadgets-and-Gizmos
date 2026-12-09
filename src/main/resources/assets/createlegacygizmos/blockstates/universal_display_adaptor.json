@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "createlegacygizmos:universal_display_adaptor"
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "c0c",
+    " P "
+  ],
+  "key": {
+    "P": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "c": {
+      "item": "create:ingredient",
+      "data": 22
+    },
+    "0": {
+      "item": "createlegacygizmos:processing_upgrade_haunting_t1"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:processing_upgrade_haunting_t2",
+    "count": 1
+  }
+}

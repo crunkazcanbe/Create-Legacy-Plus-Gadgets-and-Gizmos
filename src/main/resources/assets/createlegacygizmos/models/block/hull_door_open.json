@@ -1,0 +1,149 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "f": "createlegacygizmos:blocks/hull_frame",
+    "particle": "createlegacygizmos:blocks/hull_frame"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#f",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#f"
+        },
+        "east": {
+          "texture": "#f",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#f",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#f"
+        },
+        "down": {
+          "texture": "#f",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#f",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#f"
+        },
+        "east": {
+          "texture": "#f",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#f",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#f",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#f"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        2,
+        0
+      ],
+      "to": [
+        2,
+        14,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#f",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#f"
+        },
+        "east": {
+          "texture": "#f"
+        },
+        "west": {
+          "texture": "#f",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#f"
+        },
+        "down": {
+          "texture": "#f"
+        }
+      }
+    },
+    {
+      "from": [
+        14,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#f",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#f"
+        },
+        "east": {
+          "texture": "#f",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#f"
+        },
+        "up": {
+          "texture": "#f"
+        },
+        "down": {
+          "texture": "#f"
+        }
+      }
+    }
+  ]
+}

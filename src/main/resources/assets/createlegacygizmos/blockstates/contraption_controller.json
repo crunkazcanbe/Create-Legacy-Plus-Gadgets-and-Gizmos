@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createlegacygizmos:contraption_controller"
+    },
+    "facing=south": {
+      "model": "createlegacygizmos:contraption_controller",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createlegacygizmos:contraption_controller",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createlegacygizmos:contraption_controller",
+      "y": 90
+    }
+  }
+}

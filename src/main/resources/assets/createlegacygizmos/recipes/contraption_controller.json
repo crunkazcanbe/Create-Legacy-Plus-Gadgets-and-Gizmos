@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "E E",
+    "bMb",
+    " K "
+  ],
+  "key": {
+    "E": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "K": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "M": {
+      "item": "createlegacygizmos:computation_mechanism"
+    },
+    "b": {
+      "item": "create:ingredient",
+      "data": 23
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:contraption_controller",
+    "count": 1
+  }
+}

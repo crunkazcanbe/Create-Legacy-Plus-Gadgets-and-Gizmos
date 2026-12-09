@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "createlegacygizmos:smart_tank"
+    }
+  }
+}

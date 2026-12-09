@@ -1,0 +1,50 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "side": "createlegacygizmos:blocks/acc_side",
+    "top": "createlegacygizmos:blocks/acc_top",
+    "front": "createlegacygizmos:blocks/acc_front",
+    "bot": "createlegacygizmos:blocks/blackstone_casing",
+    "particle": "createlegacygizmos:blocks/acc_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#front",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#top",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#bot",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

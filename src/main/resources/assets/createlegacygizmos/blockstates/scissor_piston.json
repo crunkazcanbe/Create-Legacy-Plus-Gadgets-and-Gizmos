@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "createlegacygizmos:scissor_piston"
+    },
+    "facing=down": {
+      "model": "createlegacygizmos:scissor_piston",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "createlegacygizmos:scissor_piston",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "createlegacygizmos:scissor_piston",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createlegacygizmos:scissor_piston",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createlegacygizmos:scissor_piston",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

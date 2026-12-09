@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " Y ",
+    "YUY"
+  ],
+  "key": {
+    "U": {
+      "item": "minecraft:furnace"
+    },
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:processing_upgrade_smelting_t1",
+    "count": 1
+  }
+}

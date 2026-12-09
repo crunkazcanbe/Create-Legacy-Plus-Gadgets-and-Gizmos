@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " G ",
+    "SKS"
+  ],
+  "key": {
+    "G": {
+      "item": "create:cogwheel_small"
+    },
+    "K": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "S": {
+      "item": "create:shaft"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:ratchet_cogwheel",
+    "count": 1
+  }
+}

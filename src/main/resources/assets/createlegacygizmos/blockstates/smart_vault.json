@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createlegacygizmos:smart_vault"
+    },
+    "facing=south": {
+      "model": "createlegacygizmos:smart_vault",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createlegacygizmos:smart_vault",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createlegacygizmos:smart_vault",
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " j ",
+    "KHK"
+  ],
+  "key": {
+    "H": {
+      "item": "minecraft:piston"
+    },
+    "K": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "j": {
+      "item": "createlegacygizmos:scissor_arms"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:scissor_piston",
+    "count": 1
+  }
+}

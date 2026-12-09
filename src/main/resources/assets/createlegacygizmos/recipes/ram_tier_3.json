@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "M0M",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "M": {
+      "item": "createlegacygizmos:computation_mechanism"
+    },
+    "0": {
+      "item": "createlegacygizmos:ram_tier_2"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:ram_tier_3",
+    "count": 1
+  }
+}

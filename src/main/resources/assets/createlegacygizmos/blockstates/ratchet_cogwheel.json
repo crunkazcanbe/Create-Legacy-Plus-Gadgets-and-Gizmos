@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createlegacygizmos:ratchet_cogwheel"
+    },
+    "axis=z": {
+      "model": "createlegacygizmos:ratchet_cogwheel",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createlegacygizmos:ratchet_cogwheel",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

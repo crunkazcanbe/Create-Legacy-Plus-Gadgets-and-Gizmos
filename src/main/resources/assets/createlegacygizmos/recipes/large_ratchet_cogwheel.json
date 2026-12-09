@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createlegacygizmos:ratchet_cogwheel"
+    },
+    {
+      "type": "forge:ore_dict",
+      "ore": "plankWood"
+    }
+  ],
+  "result": {
+    "item": "createlegacygizmos:large_ratchet_cogwheel",
+    "count": 1
+  }
+}

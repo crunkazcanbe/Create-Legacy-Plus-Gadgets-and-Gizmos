@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "createlegacygizmos:items/processing_upgrade_smelting_t4"
+  }
+}

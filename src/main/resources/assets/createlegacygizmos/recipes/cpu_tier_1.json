@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "qrq",
+    "rMr",
+    "qrq"
+  ],
+  "key": {
+    "M": {
+      "item": "createlegacygizmos:computation_mechanism"
+    },
+    "q": {
+      "item": "minecraft:quartz"
+    },
+    "r": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:cpu_tier_1",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createlegacygizmos:joystick"
+    },
+    "facing=south": {
+      "model": "createlegacygizmos:joystick",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createlegacygizmos:joystick",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createlegacygizmos:joystick",
+      "y": 90
+    }
+  }
+}

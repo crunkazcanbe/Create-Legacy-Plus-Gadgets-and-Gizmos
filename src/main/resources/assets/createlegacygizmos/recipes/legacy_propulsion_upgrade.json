@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createlegacygizmos:propulsion_upgrade"
+    }
+  ],
+  "result": {
+    "item": "createlegacygizmos:propulsion_upgrade_t1",
+    "count": 1
+  }
+}

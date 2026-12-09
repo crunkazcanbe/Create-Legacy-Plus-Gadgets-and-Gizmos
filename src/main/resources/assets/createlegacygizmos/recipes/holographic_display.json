@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " g ",
+    "EME",
+    "YYY"
+  ],
+  "key": {
+    "E": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "M": {
+      "item": "createlegacygizmos:computation_mechanism"
+    },
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    },
+    "g": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:holographic_display",
+    "count": 1
+  }
+}

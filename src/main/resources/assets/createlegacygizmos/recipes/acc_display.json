@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "YgY"
+  ],
+  "key": {
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    },
+    "g": {
+      "item": "minecraft:glass"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:acc_display",
+    "count": 2
+  }
+}

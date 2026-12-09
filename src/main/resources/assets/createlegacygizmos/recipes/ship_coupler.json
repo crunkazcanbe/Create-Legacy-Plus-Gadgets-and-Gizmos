@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " h ",
+    "YIY"
+  ],
+  "key": {
+    "I": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    },
+    "h": {
+      "item": "minecraft:tripwire_hook"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:ship_coupler",
+    "count": 1
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " p ",
+    "pqp",
+    " p "
+  ],
+  "key": {
+    "p": {
+      "item": "minecraft:glass_pane"
+    },
+    "q": {
+      "item": "minecraft:quartz"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:thruster_lens",
+    "count": 1
+  }
+}

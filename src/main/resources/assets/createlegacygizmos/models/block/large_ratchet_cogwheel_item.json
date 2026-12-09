@@ -1,0 +1,112 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "w": "createlegacygizmos:blocks/ratchet_housing",
+    "i": "createlegacygizmos:blocks/iron",
+    "c": "createlegacygizmos:blocks/ratchet_side",
+    "particle": "createlegacygizmos:blocks/ratchet_housing"
+  },
+  "elements": [
+    {
+      "from": [
+        14,
+        3,
+        5
+      ],
+      "to": [
+        16,
+        13,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#w"
+        },
+        "south": {
+          "texture": "#w"
+        },
+        "east": {
+          "texture": "#w",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#w"
+        },
+        "up": {
+          "texture": "#w"
+        },
+        "down": {
+          "texture": "#w"
+        }
+      }
+    },
+    {
+      "from": [
+        13,
+        10,
+        7
+      ],
+      "to": [
+        14,
+        11,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#i"
+        },
+        "south": {
+          "texture": "#i"
+        },
+        "east": {
+          "texture": "#i"
+        },
+        "west": {
+          "texture": "#i"
+        },
+        "up": {
+          "texture": "#i"
+        },
+        "down": {
+          "texture": "#i"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        6,
+        0
+      ],
+      "to": [
+        16,
+        10,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#c",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#c",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#c",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#c",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#c"
+        },
+        "down": {
+          "texture": "#c"
+        }
+      }
+    }
+  ]
+}

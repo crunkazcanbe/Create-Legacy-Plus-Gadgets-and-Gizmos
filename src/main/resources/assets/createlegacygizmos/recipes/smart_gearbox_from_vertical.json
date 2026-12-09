@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createlegacygizmos:vertical_bidirectional_gearbox"
+    }
+  ],
+  "result": {
+    "item": "createlegacygizmos:smart_gearbox",
+    "count": 1
+  }
+}

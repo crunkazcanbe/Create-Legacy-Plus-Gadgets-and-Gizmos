@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "YYh",
+    "  b"
+  ],
+  "key": {
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    },
+    "b": {
+      "item": "create:ingredient",
+      "data": 23
+    },
+    "h": {
+      "item": "minecraft:tripwire_hook"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:entity_launcher",
+    "count": 1
+  }
+}

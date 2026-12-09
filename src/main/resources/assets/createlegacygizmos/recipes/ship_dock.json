@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "WYW",
+    "YRY"
+  ],
+  "key": {
+    "R": {
+      "item": "create:casing",
+      "data": 2
+    },
+    "W": {
+      "item": "minecraft:wool",
+      "data": 4
+    },
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:ship_dock",
+    "count": 1
+  }
+}

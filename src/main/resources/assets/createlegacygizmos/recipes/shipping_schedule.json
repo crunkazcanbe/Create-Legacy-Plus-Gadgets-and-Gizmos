@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "a",
+    "b"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:paper"
+    },
+    "b": {
+      "item": "create:ingredient",
+      "data": 23
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:shipping_schedule",
+    "count": 1
+  }
+}

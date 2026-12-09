@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createlegacygizmos:acc_display_half_panel"
+    }
+  ],
+  "result": {
+    "item": "createlegacygizmos:acc_display",
+    "count": 1
+  }
+}

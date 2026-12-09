@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:iron_ingot"
+    },
+    {
+      "item": "minecraft:coal",
+      "data": 0
+    },
+    {
+      "item": "minecraft:netherbrick"
+    }
+  ],
+  "result": {
+    "item": "createlegacygizmos:blackstone_alloy",
+    "count": 2
+  }
+}

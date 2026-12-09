@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "open=false": {
+      "model": "createlegacygizmos:hull_door"
+    },
+    "open=true": {
+      "model": "createlegacygizmos:hull_door_open"
+    }
+  }
+}

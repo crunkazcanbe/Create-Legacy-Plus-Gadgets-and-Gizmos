@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "EoE"
+  ],
+  "key": {
+    "E": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "o": {
+      "item": "create:goggles"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:smart_goggles",
+    "count": 1
+  }
+}

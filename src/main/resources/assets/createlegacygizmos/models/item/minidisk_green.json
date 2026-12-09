@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "createlegacygizmos:items/minidisk",
+    "layer1": "createlegacygizmos:items/minidisk_label"
+  }
+}

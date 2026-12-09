@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " p ",
+    "YEY",
+    " Y "
+  ],
+  "key": {
+    "E": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    },
+    "p": {
+      "item": "minecraft:glass_pane"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:camera",
+    "count": 1
+  }
+}

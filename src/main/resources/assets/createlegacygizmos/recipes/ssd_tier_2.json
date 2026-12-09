@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " P ",
+    "D0D",
+    " P "
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "P": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "0": {
+      "item": "createlegacygizmos:ssd_tier_1"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:ssd_tier_2",
+    "count": 1
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "top": "createlegacygizmos:blocks/worker_pod_top",
+    "side": "createlegacygizmos:blocks/worker_pod_side",
+    "bot": "createlegacygizmos:blocks/iron_casing",
+    "particle": "createlegacygizmos:blocks/worker_pod_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        8,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#bot",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

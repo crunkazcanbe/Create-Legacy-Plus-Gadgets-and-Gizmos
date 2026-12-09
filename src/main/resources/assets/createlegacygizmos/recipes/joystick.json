@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " V ",
+    "bMb"
+  ],
+  "key": {
+    "M": {
+      "item": "createlegacygizmos:computation_mechanism"
+    },
+    "V": {
+      "item": "minecraft:lever"
+    },
+    "b": {
+      "item": "create:ingredient",
+      "data": 23
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:joystick",
+    "count": 1
+  }
+}

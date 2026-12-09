@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "b",
+    "a"
+  ],
+  "key": {
+    "a": {
+      "item": "minecraft:paper"
+    },
+    "b": {
+      "item": "create:ingredient",
+      "data": 23
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:configuration_clipboard",
+    "count": 1
+  }
+}

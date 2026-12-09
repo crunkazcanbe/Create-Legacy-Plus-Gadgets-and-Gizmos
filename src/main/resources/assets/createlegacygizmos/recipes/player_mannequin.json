@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " w ",
+    "kwk",
+    " k "
+  ],
+  "key": {
+    "k": {
+      "item": "minecraft:stick"
+    },
+    "w": {
+      "type": "forge:ore_dict",
+      "ore": "logWood"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:player_mannequin",
+    "count": 1
+  }
+}

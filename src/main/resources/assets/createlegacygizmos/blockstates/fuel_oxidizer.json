@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "normal": {
+      "model": "createlegacygizmos:fuel_oxidizer"
+    }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "cCc",
+    "cSc",
+    "cKc"
+  ],
+  "key": {
+    "C": {
+      "item": "create:ingredient",
+      "data": 16
+    },
+    "K": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "c": {
+      "item": "create:ingredient",
+      "data": 22
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:industrial_alternator",
+    "count": 1
+  }
+}

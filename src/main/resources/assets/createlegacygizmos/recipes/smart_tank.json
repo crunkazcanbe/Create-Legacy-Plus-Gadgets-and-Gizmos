@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "YgY",
+    "gug",
+    "YgY"
+  ],
+  "key": {
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    },
+    "g": {
+      "item": "minecraft:glass"
+    },
+    "u": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:smart_tank",
+    "count": 1
+  }
+}

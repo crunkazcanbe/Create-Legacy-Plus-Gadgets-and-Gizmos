@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createlegacygizmos:physics_gantry_shaft"
+    },
+    "axis=z": {
+      "model": "createlegacygizmos:physics_gantry_shaft",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createlegacygizmos:physics_gantry_shaft",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "tXt"
+  ],
+  "key": {
+    "X": {
+      "item": "create:gearbox",
+      "data": 0
+    },
+    "t": {
+      "item": "minecraft:redstone_torch"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:bidirectional_gearshift",
+    "count": 1
+  }
+}

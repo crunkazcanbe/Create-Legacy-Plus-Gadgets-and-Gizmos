@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createlegacygizmos:variable_transmission"
+    }
+  ],
+  "result": {
+    "item": "createlegacygizmos:vertical_variable_transmission",
+    "count": 1
+  }
+}

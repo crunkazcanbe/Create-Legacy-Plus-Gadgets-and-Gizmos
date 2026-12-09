@@ -1,0 +1,40 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "side": "createlegacygizmos:blocks/cable_side",
+    "end": "createlegacygizmos:blocks/cable_end",
+    "particle": "createlegacygizmos:blocks/cable_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        6,
+        6
+      ],
+      "to": [
+        5,
+        10,
+        10
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#end",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#side"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    }
+  ]
+}

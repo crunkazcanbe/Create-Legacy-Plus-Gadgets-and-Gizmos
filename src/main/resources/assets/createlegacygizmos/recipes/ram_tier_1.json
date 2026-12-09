@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "rEr",
+    "YYY"
+  ],
+  "key": {
+    "E": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    },
+    "r": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:ram_tier_1",
+    "count": 1
+  }
+}

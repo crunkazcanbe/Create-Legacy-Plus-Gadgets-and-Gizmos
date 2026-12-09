@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "YcY",
+    "cEc",
+    "YcY"
+  ],
+  "key": {
+    "E": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    },
+    "c": {
+      "item": "create:ingredient",
+      "data": 22
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:smart_battery",
+    "count": 1
+  }
+}

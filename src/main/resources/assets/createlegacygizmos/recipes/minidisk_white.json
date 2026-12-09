@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "YqY",
+    "YrY"
+  ],
+  "key": {
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    },
+    "q": {
+      "item": "minecraft:quartz"
+    },
+    "r": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:minidisk_white",
+    "count": 4
+  }
+}

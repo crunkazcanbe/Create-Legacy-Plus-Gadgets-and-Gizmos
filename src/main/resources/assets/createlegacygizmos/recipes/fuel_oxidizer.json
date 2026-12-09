@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " I ",
+    "IuI",
+    " I "
+  ],
+  "key": {
+    "I": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "u": {
+      "item": "minecraft:bucket"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:fuel_oxidizer",
+    "count": 1
+  }
+}

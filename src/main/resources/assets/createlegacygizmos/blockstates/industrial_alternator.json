@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "createlegacygizmos:industrial_alternator"
+    },
+    "facing=down": {
+      "model": "createlegacygizmos:industrial_alternator",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "createlegacygizmos:industrial_alternator",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "createlegacygizmos:industrial_alternator",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createlegacygizmos:industrial_alternator",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createlegacygizmos:industrial_alternator",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

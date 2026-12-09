@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " D ",
+    "M0M",
+    " D "
+  ],
+  "key": {
+    "D": {
+      "item": "minecraft:diamond"
+    },
+    "M": {
+      "item": "createlegacygizmos:computation_mechanism"
+    },
+    "0": {
+      "item": "createlegacygizmos:processing_upgrade_smelting_t3"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:processing_upgrade_smelting_t4",
+    "count": 1
+  }
+}

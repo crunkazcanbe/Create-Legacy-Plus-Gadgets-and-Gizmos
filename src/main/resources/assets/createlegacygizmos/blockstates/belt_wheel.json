@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createlegacygizmos:belt_wheel"
+    },
+    "axis=z": {
+      "model": "createlegacygizmos:belt_wheel",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createlegacygizmos:belt_wheel",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

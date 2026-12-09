@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " M ",
+    "RXR"
+  ],
+  "key": {
+    "M": {
+      "item": "createlegacygizmos:computation_mechanism"
+    },
+    "R": {
+      "item": "create:casing",
+      "data": 2
+    },
+    "X": {
+      "item": "create:gearbox",
+      "data": 0
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:smart_gearbox",
+    "count": 1
+  }
+}

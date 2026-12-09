@@ -1,0 +1,53 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net/' }
+        mavenCentral()
+    }
+    dependencies {
+        classpath 'net.minecraftforge.gradle:ForgeGradle:3.+'
+    }
+}
+apply plugin: 'net.minecraftforge.gradle'
+
+version = '1.1.0'
+group = 'com.pride.gizmos'
+archivesBaseName = 'CreateLegacyPlus-GadgetsAndGizmos'
+
+sourceCompatibility = targetCompatibility = compileJava.sourceCompatibility = compileJava.targetCompatibility = '1.8'
+
+minecraft {
+    mappings channel: 'snapshot', version: '20171003-1.12'
+}
+
+repositories {
+    maven { name = "Modrinth"; url = "https://api.modrinth.com/maven" }
+    maven { url = "https://maven.minecraftforge.net/" }
+    maven { url = "https://maven.cleanroommc.com" }
+    maven { url = "https://repo.spongepowered.org/maven" }
+    mavenCentral()
+}
+
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.12.2-14.23.5.2859'
+    // Create Legacy+ (MCP-named classes of ~/mc-mods/create-legacy, branch pride) - compile only, never packed
+    compileOnly files('libs/create-legacy-plus-dev.jar')
+    compileOnly fg.deobf("maven.modrinth:melonlib:1.12.2-1.11.3")
+    // Valkyrien Skies 1 / Rifted Valkyrium signature stubs (from create-legacy src/vsapi) - compile only, never packed
+    compileOnly files('libs/vsapi-stubs.jar')
+    compileOnly 'org.joml:joml:1.9.25'
+}
+
+processResources {
+    inputs.property 'version', project.version
+    from(sourceSets.main.resources.srcDirs) {
+        include 'mcmod.info'
+        expand 'version': project.version
+    }
+    from(sourceSets.main.resources.srcDirs) { exclude 'mcmod.info' }
+}
+
+jar {
+    from('LICENSE') { into 'META-INF' }
+    from('NOTICE.md') { into 'META-INF' }
+}
+jar.finalizedBy('reobfJar')

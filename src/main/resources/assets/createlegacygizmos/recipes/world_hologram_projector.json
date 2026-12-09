@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createlegacygizmos:holographic_display"
+    },
+    {
+      "item": "minecraft:map"
+    },
+    {
+      "item": "createlegacygizmos:computation_mechanism"
+    }
+  ],
+  "result": {
+    "item": "createlegacygizmos:world_hologram_projector",
+    "count": 1
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "bNb"
+  ],
+  "key": {
+    "N": {
+      "item": "create:bearing"
+    },
+    "b": {
+      "item": "create:ingredient",
+      "data": 23
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:aileron_bearing",
+    "count": 1
+  }
+}

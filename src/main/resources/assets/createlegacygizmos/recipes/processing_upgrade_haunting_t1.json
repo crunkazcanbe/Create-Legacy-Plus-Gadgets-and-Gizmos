@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " Y ",
+    "YxY"
+  ],
+  "key": {
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    },
+    "x": {
+      "item": "minecraft:soul_sand"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:processing_upgrade_haunting_t1",
+    "count": 1
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "YY",
+    "YY"
+  ],
+  "key": {
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:hull_door",
+    "count": 4
+  }
+}

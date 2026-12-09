@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "AcA"
+  ],
+  "key": {
+    "A": {
+      "item": "create:ingredient",
+      "data": 15
+    },
+    "c": {
+      "item": "create:ingredient",
+      "data": 22
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:andesite_cable",
+    "count": 8
+  }
+}

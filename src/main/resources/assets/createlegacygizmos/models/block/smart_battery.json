@@ -1,0 +1,49 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "side": "createlegacygizmos:blocks/smart_battery_side",
+    "front": "createlegacygizmos:blocks/smart_battery_front",
+    "back": "createlegacygizmos:blocks/iron_casing",
+    "particle": "createlegacygizmos:blocks/smart_battery_side"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#side",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#side",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#front",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#back",
+          "cullface": "down"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+{
+  "parent": "block/block",
+  "textures": {
+    "body": "createlegacygizmos:blocks/celebration_side",
+    "top": "createlegacygizmos:blocks/blackstone_casing",
+    "bell": "createlegacygizmos:blocks/thruster_bell",
+    "nozzle": "createlegacygizmos:blocks/thruster_top",
+    "br": "createlegacygizmos:blocks/thruster_bracket",
+    "iron": "createlegacygizmos:blocks/iron",
+    "particle": "createlegacygizmos:blocks/celebration_side"
+  },
+  "elements": [
+    {
+      "from": [
+        1,
+        0,
+        1
+      ],
+      "to": [
+        15,
+        2,
+        15
+      ],
+      "faces": {
+        "north": {
+          "texture": "#iron"
+        },
+        "south": {
+          "texture": "#iron"
+        },
+        "east": {
+          "texture": "#iron"
+        },
+        "west": {
+          "texture": "#iron"
+        },
+        "up": {
+          "texture": "#iron"
+        },
+        "down": {
+          "texture": "#br",
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "from": [
+        0,
+        2,
+        0
+      ],
+      "to": [
+        16,
+        12,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#body",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#body",
+          "cullface": "south"
+        },
+        "east": {
+          "texture": "#body",
+          "cullface": "east"
+        },
+        "west": {
+          "texture": "#body",
+          "cullface": "west"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#br"
+        }
+      }
+    },
+    {
+      "from": [
+        2,
+        12,
+        2
+      ],
+      "to": [
+        14,
+        16,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#bell"
+        },
+        "south": {
+          "texture": "#bell"
+        },
+        "east": {
+          "texture": "#bell"
+        },
+        "west": {
+          "texture": "#bell"
+        },
+        "up": {
+          "texture": "#nozzle",
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#bell"
+        }
+      }
+    }
+  ]
+}

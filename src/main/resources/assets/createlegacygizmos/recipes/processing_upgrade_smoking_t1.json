@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " Y ",
+    "YUY",
+    " y "
+  ],
+  "key": {
+    "U": {
+      "item": "minecraft:furnace"
+    },
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    },
+    "y": {
+      "item": "minecraft:porkchop"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:processing_upgrade_smoking_t1",
+    "count": 1
+  }
+}

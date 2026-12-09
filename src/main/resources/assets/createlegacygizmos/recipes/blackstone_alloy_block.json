@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "ZZZ",
+    "ZZZ",
+    "ZZZ"
+  ],
+  "key": {
+    "Z": {
+      "item": "createlegacygizmos:blackstone_alloy"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:blackstone_alloy_block",
+    "count": 1
+  }
+}

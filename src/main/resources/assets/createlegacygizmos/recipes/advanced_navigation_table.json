@@ -1,0 +1,27 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " n ",
+    "aMa",
+    "www"
+  ],
+  "key": {
+    "M": {
+      "item": "createlegacygizmos:computation_mechanism"
+    },
+    "a": {
+      "item": "minecraft:paper"
+    },
+    "n": {
+      "item": "minecraft:compass"
+    },
+    "w": {
+      "type": "forge:ore_dict",
+      "ore": "logWood"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:advanced_navigation_table",
+    "count": 1
+  }
+}

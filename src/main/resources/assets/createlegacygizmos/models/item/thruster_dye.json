@@ -1,0 +1,7 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "createlegacygizmos:items/thruster_dye",
+    "layer1": "createlegacygizmos:items/thruster_dye_tank"
+  }
+}

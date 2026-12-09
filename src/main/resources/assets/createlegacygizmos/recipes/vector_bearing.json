@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "MNM",
+    " N "
+  ],
+  "key": {
+    "M": {
+      "item": "createlegacygizmos:computation_mechanism"
+    },
+    "N": {
+      "item": "create:bearing"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:vector_bearing",
+    "count": 1
+  }
+}

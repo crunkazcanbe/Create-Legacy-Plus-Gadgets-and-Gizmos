@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createlegacygizmos:bidirectional_gearshift"
+    },
+    "axis=z": {
+      "model": "createlegacygizmos:bidirectional_gearshift",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createlegacygizmos:bidirectional_gearshift",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

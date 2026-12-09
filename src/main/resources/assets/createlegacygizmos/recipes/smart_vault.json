@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "YEY",
+    "Y Y",
+    "YYY"
+  ],
+  "key": {
+    "E": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:smart_vault",
+    "count": 1
+  }
+}

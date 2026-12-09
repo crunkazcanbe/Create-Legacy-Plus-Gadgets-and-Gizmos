@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=y": {
+      "model": "createlegacygizmos:variable_transmission"
+    },
+    "axis=z": {
+      "model": "createlegacygizmos:variable_transmission",
+      "x": 90
+    },
+    "axis=x": {
+      "model": "createlegacygizmos:variable_transmission",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

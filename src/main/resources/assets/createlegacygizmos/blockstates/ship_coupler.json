@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "createlegacygizmos:ship_coupler"
+    },
+    "facing=down": {
+      "model": "createlegacygizmos:ship_coupler",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "createlegacygizmos:ship_coupler",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "createlegacygizmos:ship_coupler",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createlegacygizmos:ship_coupler",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createlegacygizmos:ship_coupler",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

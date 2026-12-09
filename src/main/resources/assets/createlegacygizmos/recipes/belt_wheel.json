@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " w ",
+    "wSw",
+    " w "
+  ],
+  "key": {
+    "S": {
+      "item": "create:shaft"
+    },
+    "w": {
+      "type": "forge:ore_dict",
+      "ore": "logWood"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:belt_wheel",
+    "count": 1
+  }
+}

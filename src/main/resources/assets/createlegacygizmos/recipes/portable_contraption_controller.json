@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "L",
+    "M",
+    "Y"
+  ],
+  "key": {
+    "L": {
+      "item": "create:redstone_linker"
+    },
+    "M": {
+      "item": "createlegacygizmos:computation_mechanism"
+    },
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:portable_contraption_controller",
+    "count": 1
+  }
+}

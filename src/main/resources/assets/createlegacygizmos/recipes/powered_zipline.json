@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "YGY",
+    " l "
+  ],
+  "key": {
+    "G": {
+      "item": "create:cogwheel_small"
+    },
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    },
+    "l": {
+      "item": "minecraft:lead"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:powered_zipline",
+    "count": 1
+  }
+}

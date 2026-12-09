@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:leather_helmet"
+    },
+    {
+      "item": "createlegacygizmos:smart_goggles"
+    }
+  ],
+  "result": {
+    "item": "createlegacygizmos:pilot_cap",
+    "count": 1
+  }
+}

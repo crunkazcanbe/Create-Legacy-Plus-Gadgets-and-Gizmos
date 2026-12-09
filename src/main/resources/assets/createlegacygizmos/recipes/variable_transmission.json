@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "SKS",
+    " v "
+  ],
+  "key": {
+    "K": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "v": {
+      "item": "minecraft:comparator"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:variable_transmission",
+    "count": 1
+  }
+}

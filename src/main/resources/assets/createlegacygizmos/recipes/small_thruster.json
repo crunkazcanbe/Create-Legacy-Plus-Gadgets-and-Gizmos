@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "mFm"
+  ],
+  "key": {
+    "F": {
+      "item": "minecraft:fire_charge"
+    },
+    "m": {
+      "item": "createlegacygizmos:mini_thruster"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:small_thruster",
+    "count": 1
+  }
+}

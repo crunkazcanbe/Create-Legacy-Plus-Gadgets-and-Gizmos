@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "YMY",
+    "YeY"
+  ],
+  "key": {
+    "M": {
+      "item": "createlegacygizmos:computation_mechanism"
+    },
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    },
+    "e": {
+      "item": "minecraft:chest"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:worker_pod",
+    "count": 1
+  }
+}

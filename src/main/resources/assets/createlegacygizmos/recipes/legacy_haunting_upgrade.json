@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "createlegacygizmos:haunting_upgrade"
+    }
+  ],
+  "result": {
+    "item": "createlegacygizmos:processing_upgrade_haunting_t1",
+    "count": 1
+  }
+}

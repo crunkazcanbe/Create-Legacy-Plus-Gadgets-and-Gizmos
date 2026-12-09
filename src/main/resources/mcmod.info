@@ -1,0 +1,10 @@
+[{
+  "modid": "createlegacygizmos",
+  "name": "Create Legacy+: Gadgets & Gizmos",
+  "description": "Thrusters (+mini, beam, RCS), fuel oxidizer, contraption controller, joystick, node-graph flight computer (Advanced Contraption Controller) with Ship Control Module autopilot, shipping schedules and ship docks, holographic display, ACC displays, servo / vector / aileron bearings, scissor piston, physics gantry + claw, powered zipline, entity launcher, smart gearbox, bi-directional gearshift, variable transmission, ratchet, industrial alternator / motor, physics staff, smart goggles and more - for Create Legacy+ airships on Valkyrien Skies. Inspired by Gadgets & Gizmos (Riieno) and Create: Flight Control; all code and art written new.",
+  "version": "${version}",
+  "mcversion": "1.12.2",
+  "authorList": ["Pride"],
+  "credits": "Inspired by Create Aeronautics: Gadgets & Gizmos by Riieno and Create: Flight Control (both All Rights Reserved: nothing copied, behaviour and look only). Built on Create Legacy+ (Siepert123 / Melon Studios, MIT) and Create (simibubi, MIT).",
+  "dependencies": ["create", "valkyrienskies"]
+}]

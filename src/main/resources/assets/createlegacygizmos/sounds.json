@@ -1,0 +1,56 @@
+{
+  "music_disc.2232": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "createlegacygizmos:records/2232",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.alveoli_alveolar": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "createlegacygizmos:records/alveoli_alveolar",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.dregs_daggers": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "createlegacygizmos:records/dregs_daggers",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.kinetic_currency": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "createlegacygizmos:records/kinetic_currency",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.twisted_alive": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "createlegacygizmos:records/twisted_alive",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.unplug_the_earth": {
+    "category": "record",
+    "sounds": [
+      {
+        "name": "createlegacygizmos:records/unplug_the_earth",
+        "stream": true
+      }
+    ]
+  }
+}

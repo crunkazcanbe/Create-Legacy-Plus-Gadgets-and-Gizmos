@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "YpY",
+    "YEY"
+  ],
+  "key": {
+    "E": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "Y": {
+      "item": "createlegacygizmos:blackstone_sheet"
+    },
+    "p": {
+      "item": "minecraft:glass_pane"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:smart_tablet",
+    "count": 1
+  }
+}

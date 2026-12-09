@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " L",
+    "k "
+  ],
+  "key": {
+    "L": {
+      "item": "create:redstone_linker"
+    },
+    "k": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:contraption_network_linker",
+    "count": 1
+  }
+}

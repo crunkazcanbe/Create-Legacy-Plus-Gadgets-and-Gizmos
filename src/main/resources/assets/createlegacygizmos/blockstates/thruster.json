@@ -1,0 +1,30 @@
+{
+  "variants": {
+    "facing=up": {
+      "model": "createlegacygizmos:thruster"
+    },
+    "facing=down": {
+      "model": "createlegacygizmos:thruster",
+      "x": 180
+    },
+    "facing=north": {
+      "model": "createlegacygizmos:thruster",
+      "x": 90
+    },
+    "facing=south": {
+      "model": "createlegacygizmos:thruster",
+      "x": 90,
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createlegacygizmos:thruster",
+      "x": 90,
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createlegacygizmos:thruster",
+      "x": 90,
+      "y": 90
+    }
+  }
+}

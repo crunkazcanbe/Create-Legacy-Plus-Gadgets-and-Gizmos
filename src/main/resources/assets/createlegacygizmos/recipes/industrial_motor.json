@@ -1,0 +1,29 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IcI",
+    "ISI",
+    "IKI"
+  ],
+  "key": {
+    "I": {
+      "item": "create:ingredient",
+      "data": 24
+    },
+    "K": {
+      "item": "create:casing",
+      "data": 0
+    },
+    "S": {
+      "item": "create:shaft"
+    },
+    "c": {
+      "item": "create:ingredient",
+      "data": 22
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:industrial_motor",
+    "count": 1
+  }
+}

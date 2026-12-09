@@ -1,0 +1,25 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " E ",
+    "rPr",
+    " E "
+  ],
+  "key": {
+    "E": {
+      "item": "create:ingredient",
+      "data": 10
+    },
+    "P": {
+      "item": "create:ingredient",
+      "data": 14
+    },
+    "r": {
+      "item": "minecraft:redstone"
+    }
+  },
+  "result": {
+    "item": "createlegacygizmos:computation_mechanism",
+    "count": 1
+  }
+}

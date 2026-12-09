@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=north": {
+      "model": "createlegacygizmos:acc_display_half_panel"
+    },
+    "facing=south": {
+      "model": "createlegacygizmos:acc_display_half_panel",
+      "y": 180
+    },
+    "facing=west": {
+      "model": "createlegacygizmos:acc_display_half_panel",
+      "y": 270
+    },
+    "facing=east": {
+      "model": "createlegacygizmos:acc_display_half_panel",
+      "y": 90
+    }
+  }
+}
