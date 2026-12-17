@@ -182,7 +182,7 @@ public final class Net {
                 EntityPlayerMP p = ctx.getServerHandler().player;
                 p.getServerWorld().addScheduledTask(() -> {
                     ItemStack s = p.getHeldItem(EnumHand.values()[m.hand & 1]);
-                    if (s.getItem() == GItems.SCHEDULE && m.tag != null && m.tag.getSize() < 64) s.setTagCompound(m.tag);
+                    if ((s.getItem() == GItems.SCHEDULE || s.getItem() == FlightControl.NAV_PROFILE) && m.tag != null && m.tag.getSize() < 64) s.setTagCompound(m.tag);
                 });
                 return null;
             }

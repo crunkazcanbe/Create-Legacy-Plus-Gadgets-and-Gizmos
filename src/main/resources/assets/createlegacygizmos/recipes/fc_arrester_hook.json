@@ -1,0 +1,21 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "  I",
+  " I ",
+  "BI "
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "B": {
+   "item": "create:casing",
+   "data": 2
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:arrester_hook",
+  "count": 1
+ }
+}

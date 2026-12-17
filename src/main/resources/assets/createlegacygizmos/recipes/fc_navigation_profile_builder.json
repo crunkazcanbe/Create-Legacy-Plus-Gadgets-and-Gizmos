@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "BUB",
+  "BPB"
+ ],
+ "key": {
+  "B": {
+   "item": "create:ingredient",
+   "data": 10
+  },
+  "U": {
+   "item": "createlegacygizmos:control_unit"
+  },
+  "P": {
+   "item": "minecraft:paper"
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:navigation_profile_builder",
+  "count": 1
+ }
+}

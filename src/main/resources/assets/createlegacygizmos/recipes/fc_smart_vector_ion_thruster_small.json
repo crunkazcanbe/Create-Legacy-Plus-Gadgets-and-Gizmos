@@ -1,0 +1,22 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "IUI",
+  "IGI"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "U": {
+   "item": "createlegacygizmos:control_unit"
+  },
+  "G": {
+   "item": "minecraft:glowstone"
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:smart_vector_ion_thruster_small",
+  "count": 1
+ }
+}

@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "createlegacygizmos:fc/arrester_wire",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "createlegacygizmos:fc/arrester_wire",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "createlegacygizmos:fc/arrester_wire",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "createlegacygizmos:fc/arrester_wire",
+   "y": 270
+  }
+ }
+}

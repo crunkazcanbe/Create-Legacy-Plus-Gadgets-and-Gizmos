@@ -1,0 +1,12 @@
+{
+ "parent": "block/cube",
+ "textures": {
+  "particle": "createlegacygizmos:blocks/grid_inlet_side",
+  "north": "createlegacygizmos:blocks/grid_inlet_side",
+  "south": "createlegacygizmos:blocks/grid_inlet_side",
+  "east": "createlegacygizmos:blocks/grid_inlet_side",
+  "west": "createlegacygizmos:blocks/grid_inlet_side",
+  "up": "createlegacygizmos:blocks/grid_inlet_top",
+  "down": "createlegacygizmos:blocks/grid_inlet_top"
+ }
+}

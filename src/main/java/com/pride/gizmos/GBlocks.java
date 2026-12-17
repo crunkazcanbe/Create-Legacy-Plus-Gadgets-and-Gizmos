@@ -46,6 +46,8 @@ public final class GBlocks {
     public static final GDir BEAM_THRUSTER = reg((GDir) new GDir(Material.IRON, MapColor.BLACK, SoundType.METAL).place(Place.TOWARD_PLAYER)
             .tile(Propulsion.BeamThrusterTE::new).see(), "beam_thruster");
     public static final Block RCS_THRUSTER = reg(new Rcs(), "rcs_thruster");
+    /** supply lines: FE in -> the ship's bus (New Age connector / andesite cable / any FE cable) */
+    public static final GBlock POWER_INLET = reg(new GBlock(Material.IRON, MapColor.YELLOW, SoundType.METAL).tile(Supply.InletTE::new), "power_inlet");
     public static final GBlock FUEL_OXIDIZER = reg(new GBlock(Material.IRON, MapColor.SILVER, SoundType.METAL).tile(Propulsion.OxidizerTE::new).box(2, 0, 2, 14, 16, 14), "fuel_oxidizer");
 
     // control

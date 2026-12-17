@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GMG",
+  "UBU"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "M": {
+   "item": "minecraft:map"
+  },
+  "U": {
+   "item": "createlegacygizmos:control_unit"
+  },
+  "B": {
+   "item": "create:casing",
+   "data": 2
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:navigation_terminal",
+  "count": 1
+ }
+}

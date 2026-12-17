@@ -125,15 +125,16 @@ final class Renders {
             GlStateManager.blendFunc(GlStateManager.SourceFactor.SRC_ALPHA, GlStateManager.DestFactor.ONE);
             GlStateManager.depthMask(false);
             fullBright();
-            int c = te.dye >= 0 ? te.dye : te.kind == Propulsion.Kind.BEAM ? 0xFF5A2A : te.hasHaunting() ? 0x3AD4FF : 0xFFB040;
+            int c = te.dye >= 0 ? te.dye : te.lens ? 0x6AB8FF : te.electric() ? 0xFF5A2A : te.hasHaunting() ? 0x3AD4FF : 0xFFB040;
             float r = (c >> 16 & 255) / 255f, g = (c >> 8 & 255) / 255f, b = (c & 255) / 255f;
             TextureAtlasSprite white = sprite("screen");
             BufferBuilder buf = begin();
-            if (te.kind == Propulsion.Kind.BEAM) {
+            if (te.electric()) {
                 double len = te.plumeLength() * 16;
                 double w = te.lens ? 2.2 : 3;
-                box(buf, 8 - w, 16, 8 - w, 8 + w, 16 + len, 8 + w, white, r, g, b, 0.55f * out);
-                box(buf, 8 - w / 2.5, 16, 8 - w / 2.5, 8 + w / 2.5, 16 + len, 8 + w / 2.5, white, 1, 1, 1, 0.8f * out);
+                box(buf, 8 - w, 16, 8 - w, 8 + w, 16 + len * 0.5, 8 + w, white, r, g, b, 0.5f * out);          // bright near the nozzle,
+                box(buf, 8 - w * 0.8, 16 + len * 0.5, 8 - w * 0.8, 8 + w * 0.8, 16 + len, 8 + w * 0.8, white, r, g, b, 0.22f * out);   // fading out
+                box(buf, 8 - w / 2.5, 16, 8 - w / 2.5, 8 + w / 2.5, 16 + len * 0.35, 8 + w / 2.5, white, 1, 1, 1, 0.7f * out);
             } else {
                 boolean mini = te.kind == Propulsion.Kind.MINI;
                 double rr = mini ? 2.5 : 4.5, top = mini ? 12 : 16;
@@ -151,7 +152,7 @@ final class Renders {
         }
 
         @Override
-        public boolean isGlobalRenderer(Propulsion.ThrusterTE te) { return te.kind == Propulsion.Kind.BEAM; }
+        public boolean isGlobalRenderer(Propulsion.ThrusterTE te) { return te.electric(); }
     }
 
     // ================================================================== kinetic shaft halves

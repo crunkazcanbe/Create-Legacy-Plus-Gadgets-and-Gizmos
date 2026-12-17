@@ -1,0 +1,20 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "PPP",
+  "PRP",
+  "PPP"
+ ],
+ "key": {
+  "P": {
+   "item": "minecraft:paper"
+  },
+  "R": {
+   "item": "minecraft:redstone"
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:navigation_profile",
+  "count": 4
+ }
+}

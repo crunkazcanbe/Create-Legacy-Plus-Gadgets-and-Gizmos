@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GGG",
+  "UBU",
+  " S "
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "U": {
+   "item": "createlegacygizmos:control_unit"
+  },
+  "B": {
+   "item": "create:casing",
+   "data": 2
+  },
+  "S": {
+   "item": "minecraft:redstone_block"
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:flight_control_computer",
+  "count": 1
+ }
+}

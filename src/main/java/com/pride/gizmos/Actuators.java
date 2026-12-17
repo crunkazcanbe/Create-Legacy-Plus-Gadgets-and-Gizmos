@@ -130,9 +130,26 @@ public final class Actuators {
      * the rotor level against the ship's tilt). No shaft needed. Thrusters on a servo rotor push along their turned
      * nozzle (thrust vectoring); an aileron's rotor blocks are flat lifting plates.
      */
-    public static class ServoTE extends TileEntityBearing implements AeroForces.Source, Cfg.Holder, Base.Readable, Control.Command {
+    public static class ServoTE extends TileEntityBearing implements AeroForces.Source, Cfg.Holder, Base.Readable, Control.Command, Supply.Host {
         final Cfg cfg = new Cfg(Cfg.e("drive", 0, DRIVE), Cfg.i("max", 5, 180, 45), Cfg.i("rate", 1, 30, 6), Cfg.b("invert", false),
-                Cfg.e("rotor", 0, "auto", "redstone", "always"), Cfg.i("lift", 0, 400, 100));
+                Cfg.e("rotor", 0, "auto", "redstone", "always"), Cfg.i("lift", 0, 400, 100),
+                Cfg.i("priority", 0, 3, 2), Cfg.i("breaker", 0, 400, 0), Cfg.b("tripped", false));
+        /** the servo motor runs on the ship's bus: without power it holds where it is */
+        public final Supply.Elec elec = new Supply.Elec(4000, 48);
+        private float lastTarget;
+        private boolean moving;
+
+        @Override
+        public Supply.Burner burner() { return null; }
+
+        @Override
+        public Supply.Elec elec() { return this.elec; }
+
+        @Override
+        public double output() { return this.moving ? 1 : 0; }
+
+        @Override
+        public String rating() { return Supply.fmt(Gizmos.Conf.servoWatts, "W"); }
         public float target;
         double command;
         long commandTick = -100;
@@ -208,7 +225,13 @@ public final class Actuators {
             if (mode == 6 && fc != null) v = -(f.getAxis() == EnumFacing.Axis.X ? fc.pitch : fc.roll) / Math.max(1, this.cfg.get("max"));
             if (mode == 3 && this.cfg.on("invert")) v = -v;
             else if (this.cfg.on("invert")) v = -v;
-            this.target = (float) (MathHelper.clamp(v, -1, 1) * this.cfg.get("max"));
+            float want = (float) (MathHelper.clamp(v, -1, 1) * this.cfg.get("max"));
+            this.moving = Math.abs(want - this.lastTarget) > 0.01F;
+            double watts = this.moving ? Gizmos.Conf.servoWatts : Gizmos.Conf.servoWatts * 0.05;     // holding torque costs a little
+            boolean powered = !this.elec.needed() || this.elec.draw(watts) > 0.5;
+            this.elec.tick(this.world, this.pos, ship, this.cfg, watts);
+            if (powered) this.target = want;
+            this.lastTarget = this.target;
             if (t % 10 == 0) this.scan();
             int rot = this.cfg.get("rotor");
             this.rotorLevel = rot == 2 ? 1 : rot == 1 ? this.world.isBlockIndirectlyGettingPowered(this.pos) / 15.0 : fc != null && fc.active(t) ? 1 : 0;
@@ -315,6 +338,8 @@ public final class Actuators {
             t.setFloat("Target", this.target);
             t.setDouble("Fuel", this.fuel);
             t.setTag("FuelInv", this.fuelInv.serializeNBT());
+            this.elec.save(t);
+            this.elec.saveHistory(t);
             return t;
         }
 
@@ -326,6 +351,7 @@ public final class Actuators {
             this.movementType = EnumMovementType.NEVER_PLACE;
             this.fuel = t.getDouble("Fuel");
             if (t.hasKey("FuelInv")) this.fuelInv.deserializeNBT(t.getCompoundTag("FuelInv"));
+            this.elec.load(t);
         }
 
         @Override

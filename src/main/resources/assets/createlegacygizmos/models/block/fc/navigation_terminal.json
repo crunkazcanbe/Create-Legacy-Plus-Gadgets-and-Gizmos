@@ -1,0 +1,156 @@
+{
+ "textures": {
+  "0": "createlegacygizmos:blocks/fc/nav_side",
+  "1": "createlegacygizmos:blocks/fc/brass_top",
+  "2": "createlegacygizmos:blocks/fc/nav_screen",
+  "3": "createlegacygizmos:blocks/fc/bottom_socket",
+  "particle": "createlegacygizmos:blocks/fc/nav_side"
+ },
+ "elements": [
+  {
+   "from": [
+    0,
+    0,
+    0
+   ],
+   "to": [
+    16,
+    7,
+    16
+   ],
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      16,
+      7
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      16,
+      7
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      16,
+      7
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      16,
+      7
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#1"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#3"
+    }
+   }
+  },
+  {
+   "from": [
+    1,
+    7,
+    3
+   ],
+   "to": [
+    15,
+    9,
+    15
+   ],
+   "rotation": {
+    "angle": 22.5,
+    "axis": "x",
+    "origin": [
+     8,
+     7,
+     9
+    ]
+   },
+   "faces": {
+    "north": {
+     "uv": [
+      0,
+      0,
+      14,
+      2
+     ],
+     "texture": "#0"
+    },
+    "east": {
+     "uv": [
+      0,
+      0,
+      12,
+      2
+     ],
+     "texture": "#0"
+    },
+    "south": {
+     "uv": [
+      0,
+      0,
+      14,
+      2
+     ],
+     "texture": "#0"
+    },
+    "west": {
+     "uv": [
+      0,
+      0,
+      12,
+      2
+     ],
+     "texture": "#0"
+    },
+    "up": {
+     "uv": [
+      0,
+      0,
+      16,
+      16
+     ],
+     "texture": "#2"
+    },
+    "down": {
+     "uv": [
+      0,
+      0,
+      14,
+      12
+     ],
+     "texture": "#0"
+    }
+   }
+  }
+ ]
+}

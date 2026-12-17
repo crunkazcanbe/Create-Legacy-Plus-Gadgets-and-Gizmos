@@ -86,6 +86,21 @@ public final class Base {
 
         public GBlock see() { this.opaque = false; this.cutout = true; return this; }
 
+        /** extra creative-tab stacks (e.g. the ION Thruster = a Thruster with its lens fitted) */
+        public final List<ItemStack> extraSubs = new ArrayList<>();
+
+        @Override
+        public void getSubBlocks(net.minecraft.creativetab.CreativeTabs tab, net.minecraft.util.NonNullList<ItemStack> items) {
+            super.getSubBlocks(tab, items);
+            for (ItemStack s : this.extraSubs) items.add(s.copy());
+        }
+
+        @Override
+        @SideOnly(Side.CLIENT)
+        public void addInformation(ItemStack stack, @Nullable World w, List<String> tip, net.minecraft.client.util.ITooltipFlag adv) {
+            FlightControl.tipLines(this.getUnlocalizedName(), tip);
+        }
+
         @Nullable
         @Override
         public TileEntity createNewTileEntity(World w, int meta) { return this.tile == null ? null : this.tile.get(); }

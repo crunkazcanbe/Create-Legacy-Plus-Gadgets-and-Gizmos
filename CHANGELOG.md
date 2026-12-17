@@ -1,5 +1,25 @@
 # Changelog
 
+## 1.3.0 - 2026-12-16
+
+**Create Legacy+: Gadgets & Gizmos 1.3.0 (PREVIEW)** — a full Flight Control set and real supply lines for aircraft and ships.
+
+- **Flight Control set (our own code and art):** Flight Control Computer with work / debug / fixed-wing modes, attitude and altitude stabilisers, velocity coupler, HUD projector, calculator and settings screens. Machines use Create's own casings under our details.
+- **Supply lines:** thrusters and burners now need real fuel and power. Fuel is piped (fuel table per fuel, flame-out when a tank runs dry), electric thrusters run from a ship power bus with batteries, breakers and load priorities, a Grid Inlet takes power from Create: Power Grid Legacy, and a Supply panel plus HUD cautions show what is missing. Older builds keep working until a supply is put on their ship; solid fuel still works.
+- **ION thruster** = Thruster + Lens.
+- Fixed: electric thrusters stuck at 5 %, 400 V brown-out, ground bus ignoring batteries.
+
+**Requirements:** Create Legacy+ 26w51a or newer (+ MelonLib / CTM / MixinBooter), Rifted Valkyrium 2.0.0. Optional: Create: Power Grid Legacy.
+
+PREVIEW — expect bugs, please report them in Issues (attach `logs/latest.log`).
+
+**Credits:** Our own code and art (MIT). Ideas from Create Aeronautics: Gadgets & Gizmos (Riieno) and Create: Flight Control; both are All Rights Reserved and nothing from them is included. Made with AI (Claude Opus 5.5), directed by Josie.
+
+### Screenshots
+![aircraft hover](https://raw.githubusercontent.com/crunkazcanbe/Create-Legacy-Plus-Gadgets-and-Gizmos/main/docs/images/aircraft_hover.png)
+![flight control computer](https://raw.githubusercontent.com/crunkazcanbe/Create-Legacy-Plus-Gadgets-and-Gizmos/main/docs/images/flight_control_computer.png)
+![ion thrusters](https://raw.githubusercontent.com/crunkazcanbe/Create-Legacy-Plus-Gadgets-and-Gizmos/main/docs/images/ion_thrusters.png)
+
 ## 1.1.0 - 2026-12-09
 
 First public **PREVIEW** of **Create Legacy+: Gadgets & Gizmos 1.1.0**: thrusters, flight computer, autopilot, bearings, gantries and more for Create Legacy+ airships (Minecraft 1.12.2).

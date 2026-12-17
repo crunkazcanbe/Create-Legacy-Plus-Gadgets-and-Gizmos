@@ -1,0 +1,1 @@
+{"type":"forge:ore_shaped","conditions":[{"type":"forge:mod_loaded","modid":"powergrid"}],"pattern":["CCC","CBC"," R "],"key":{"R":{"item":"minecraft:redstone"},"C":{"item":"create:ingredient","data":22},"B":{"item":"createlegacygizmos:power_inlet"}},"result":{"item":"createlegacygizmos:grid_inlet"}}

@@ -17,6 +17,24 @@ final class Hud {
 
     /** v = alt, speed, vs, heading, pitch, roll, thrust %, fuel %, alt hold, alt target, computer on, auto */
     static void flight(FontRenderer fr, ScaledResolution sr, float[] v) {
+        boolean projector = v.length > 18 && v[18] > 0.5f;
+        if (projector) {                                     // HUD Projector: sized + lifted by its settings, with the pitch / yaw / roll read-out
+            int W = sr.getScaledWidth(), H = sr.getScaledHeight();
+            float k = v[17];
+            GlStateManager.pushMatrix();
+            GlStateManager.translate(W / 2f, H / 2f - (v.length > 19 ? (v[19] - 0.5f) * 60 : 0), 0);
+            GlStateManager.scale(k, k, 1);
+            GlStateManager.translate(-W / 2f, -H / 2f, 0);
+            String s = String.format("Pitch: %.1f  Yaw: %.1f  Roll: %.1f", v[4], v[3], v[5]);
+            fr.drawStringWithShadow(s, W / 2f - fr.getStringWidth(s) / 2f, H / 2f + 40, GREEN);
+            flight0(fr, sr, v);
+            GlStateManager.popMatrix();
+            return;
+        }
+        flight0(fr, sr, v);
+    }
+
+    static void flight0(FontRenderer fr, ScaledResolution sr, float[] v) {
         int W = sr.getScaledWidth(), H = sr.getScaledHeight();
         int cx = W / 2, cy = H / 2;
         // ---- artificial horizon (pitch ladder + roll) around the crosshair
@@ -63,6 +81,24 @@ final class Hud {
         if (v[7] >= 0) bar(fr, bx, by + 14, I18n.format("gizmos.hud.fuel"), v[7] / 100f, v[7] < 15 ? AMBER : GREEN);
         String st = (v[10] > 0.5f ? I18n.format("gizmos.hud.fc_on") : I18n.format("gizmos.hud.fc_off")) + (v[11] > 0.5f ? "  " + I18n.format("gizmos.hud.auto") : "");
         fr.drawStringWithShadow(st, bx, by + 30, v[10] > 0.5f ? GREEN : DIM);
+        // ---- master caution: supply-line warnings (flash), top centre
+        if (v.length > 16) {
+            List<String> warn = new java.util.ArrayList<>();
+            if (v[16] < 0.5f) warn.add(I18n.format("gizmos.hud.no_power"));
+            if (v[12] > 0) warn.add(I18n.format("gizmos.hud.flameout", Math.round(v[12])));
+            if (v[14] > 0) warn.add(I18n.format("gizmos.hud.starved", Math.round(v[14])));
+            if (v[13] > 0) warn.add(I18n.format("gizmos.hud.low_fuel", Math.round(v[13])));
+            if (v[15] > 0) warn.add(I18n.format("gizmos.hud.low_power", Math.round(v[15])));
+            boolean flash = (net.minecraft.client.Minecraft.getMinecraft().world.getTotalWorldTime() / 6) % 2 == 0;
+            int wy = 34;
+            for (String w : warn) {
+                int ww = fr.getStringWidth(w) + 12;
+                boolean red = w.startsWith("!");
+                Gui.drawRect(cx - ww / 2, wy, cx + ww / 2, wy + 12, flash ? (red ? 0xE0A01010 : 0xE0A06010) : 0xA0000000);
+                fr.drawStringWithShadow(w, cx - fr.getStringWidth(w) / 2, wy + 2, 0xFFFFFFFF);
+                wy += 14;
+            }
+        }
         GlStateManager.color(1, 1, 1, 1);
     }
 

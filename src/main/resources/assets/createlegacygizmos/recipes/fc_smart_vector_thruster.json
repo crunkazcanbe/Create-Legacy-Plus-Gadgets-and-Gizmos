@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "IUI",
+  "IBI",
+  "I I"
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "U": {
+   "item": "createlegacygizmos:control_unit"
+  },
+  "B": {
+   "item": "minecraft:blaze_powder"
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:smart_vector_thruster",
+  "count": 1
+ }
+}

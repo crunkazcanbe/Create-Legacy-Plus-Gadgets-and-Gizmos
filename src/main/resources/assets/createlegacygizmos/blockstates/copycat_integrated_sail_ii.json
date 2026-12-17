@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "createlegacygizmos:fc/copycat_integrated_sail_ii"
+  },
+  "facing=down": {
+   "model": "createlegacygizmos:fc/copycat_integrated_sail_ii",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "createlegacygizmos:fc/copycat_integrated_sail_ii",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "createlegacygizmos:fc/copycat_integrated_sail_ii",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west": {
+   "model": "createlegacygizmos:fc/copycat_integrated_sail_ii",
+   "x": 90,
+   "y": 270
+  },
+  "facing=east": {
+   "model": "createlegacygizmos:fc/copycat_integrated_sail_ii",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

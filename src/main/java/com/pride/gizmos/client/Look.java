@@ -118,7 +118,7 @@ final class Look {
 
     // ---------------------------------------------------------------- Create-style block panels
     static final int BROWN = 0xFF8C5444, BROWN_DARK = 0xFF6E3F33, FRAME = 0xFF8E979A, FRAME_DARK = 0xFF5D6669, CREAM = 0xFFEADBC3,
-            BRASS = 0xFFD9A24E, BRASS_LIGHT = 0xFFF2C878, BRASS_DARK = 0xFF8E6127, WELL = 0xFF2A1C18, WELL_TEXT = 0xFFDCE8F5, LABEL = 0xFFE8D2BE;
+            BRASS = 0xFFD9A24E, BRASS_LIGHT = 0xFFF2C878, BRASS_DARK = 0xFF8E6127, WELL = 0xFF2A1C18, WELL_TEXT = 0xFFDCE8F5, LABEL = 0xFFE8D2BE, DIM_CREAM = 0xFFC8B29E;
 
     /** grey frame, red-brown body with a faint weave, cream title banner across the top */
     static void blockPanel(FontRenderer fr, int x0, int y0, int x1, int y1, String title) {

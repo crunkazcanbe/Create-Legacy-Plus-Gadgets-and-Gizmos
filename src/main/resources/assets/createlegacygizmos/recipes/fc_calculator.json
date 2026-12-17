@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GBG",
+  "BUB",
+  "BBB"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "B": {
+   "item": "minecraft:stone_button"
+  },
+  "U": {
+   "item": "createlegacygizmos:control_unit"
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:calculator",
+  "count": 1
+ }
+}

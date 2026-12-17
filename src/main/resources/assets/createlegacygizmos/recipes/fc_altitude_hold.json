@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " X ",
+  "UAU",
+  " S "
+ ],
+ "key": {
+  "X": {
+   "item": "minecraft:feather"
+  },
+  "U": {
+   "item": "createlegacygizmos:control_unit"
+  },
+  "A": {
+   "item": "create:casing",
+   "data": 0
+  },
+  "S": {
+   "item": "create:shaft"
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:altitude_hold",
+  "count": 1
+ }
+}

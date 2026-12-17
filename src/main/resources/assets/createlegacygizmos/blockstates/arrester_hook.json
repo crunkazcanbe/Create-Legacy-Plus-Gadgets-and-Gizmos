@@ -1,0 +1,30 @@
+{
+ "variants": {
+  "facing=up": {
+   "model": "createlegacygizmos:fc/arrester_hook"
+  },
+  "facing=down": {
+   "model": "createlegacygizmos:fc/arrester_hook",
+   "x": 180
+  },
+  "facing=north": {
+   "model": "createlegacygizmos:fc/arrester_hook",
+   "x": 90
+  },
+  "facing=south": {
+   "model": "createlegacygizmos:fc/arrester_hook",
+   "x": 90,
+   "y": 180
+  },
+  "facing=west": {
+   "model": "createlegacygizmos:fc/arrester_hook",
+   "x": 90,
+   "y": 270
+  },
+  "facing=east": {
+   "model": "createlegacygizmos:fc/arrester_hook",
+   "x": 90,
+   "y": 90
+  }
+ }
+}

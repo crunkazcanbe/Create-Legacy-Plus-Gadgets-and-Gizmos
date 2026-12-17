@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "createlegacygizmos:fc/distance_coupler",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "createlegacygizmos:fc/distance_coupler",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "createlegacygizmos:fc/distance_coupler",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "createlegacygizmos:fc/distance_coupler",
+   "y": 270
+  }
+ }
+}

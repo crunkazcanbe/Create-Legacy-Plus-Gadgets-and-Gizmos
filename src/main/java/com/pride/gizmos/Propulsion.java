@@ -51,11 +51,23 @@ public final class Propulsion {
     private Propulsion() { }
 
     public enum Kind {
-        THRUSTER(1.0, 1.0, 6), MINI(0.35, 0.4, 3), BEAM(2.5, 0, 24), SMALL(1.0, 1.15, 5), CELEBRATION(1.0, 1.0, 8);
+        THRUSTER(1.0, 1.0, 6), MINI(0.35, 0.4, 3), BEAM(2.5, 0, 24, true, false, 1.0, 40000), SMALL(1.0, 1.15, 5), CELEBRATION(1.0, 1.0, 8),
+        // Smart Vector Thrusters (FlightControl): thrust comes from their Max Thrust setting; fuel = mB/t factor (small: 500 mB/min at full)
+        SVT(1.0, 1.0, 6), SVT_SMALL(1.0, 0.83, 4), SVT_ION(1.0, 0, 18, true, false, 1.25, 40000), SVT_ION_SMALL(1.0, 0, 10, true, false, 0.625, 100000),
+        SVT_CREATIVE(1.0, 0, 6, false, true, 0, 2000), SVT_CREATIVE_SMALL(1.0, 0, 4, false, true, 0, 2000);
         final double thrust, fuel;
         final int plume;
+        /** runs on electricity (bus / FE), needs nothing at all, watts = x beamWatts at full, buffer (J) */
+        public final boolean electric, creative;
+        final double watts, battery;
 
-        Kind(double thrust, double fuel, int plume) { this.thrust = thrust; this.fuel = fuel; this.plume = plume; }
+        Kind(double thrust, double fuel, int plume) { this(thrust, fuel, plume, false, false, 1.0, 40000); }
+
+        Kind(double thrust, double fuel, int plume, boolean electric, boolean creative, double watts, double battery) {
+            this.thrust = thrust; this.fuel = fuel; this.plume = plume; this.electric = electric; this.creative = creative; this.watts = watts; this.battery = battery;
+        }
+
+        public boolean svt() { return this.ordinal() >= SVT.ordinal(); }
     }
 
     public static final String[] UPGRADES = {"propulsion", "smelting", "smoking", "haunting"};
@@ -67,8 +79,14 @@ public final class Propulsion {
     static final double[] PROP_MUL = {1, 1.3, 1.45, 1.6, 1.8};
     static final int[] PROC_TICKS = {40, 40, 30, 20, 10};
 
+    static Cfg.Opt[] join(Cfg.Opt[] a, Cfg.Opt[] b) {
+        Cfg.Opt[] r = java.util.Arrays.copyOf(a, a.length + b.length);
+        System.arraycopy(b, 0, r, a.length, b.length);
+        return r;
+    }
+
     // ================================================================== thruster tile
-    public static class ThrusterTE extends GTE implements AeroForces.Source, IItemHandler {
+    public static class ThrusterTE extends GTE implements AeroForces.Source, IItemHandler, Supply.Host {
         public final Kind kind;
         /** furnace burn-ticks left */
         double fuel;
@@ -88,11 +106,39 @@ public final class Propulsion {
         public boolean oxidized;
         private int syncOut = -1;
 
-        public ThrusterTE(Kind kind) {
-            super(Cfg.e("control", 0, "auto", "redstone", "always", "link"), Cfg.i("limit", 0, 100, 100),
-                    Cfg.t("group", ""), Cfg.b("plume", true), Cfg.b("damage", true), Cfg.i("length", 1, 100, 100));
+        public ThrusterTE(Kind kind) { this(kind, new Cfg.Opt[0]); }
+
+        /** extra settings after the common ones (Smart Vector Thrusters) */
+        protected ThrusterTE(Kind kind, Cfg.Opt... extra) {
+            super(join(new Cfg.Opt[]{Cfg.e("control", 0, "auto", "redstone", "always", "link"), Cfg.i("limit", 0, 100, 100),
+                    Cfg.t("group", ""), Cfg.b("plume", true), Cfg.b("damage", true), Cfg.i("length", 1, 100, 100),
+                    Cfg.i("mixture", 70, 130, 100), Cfg.i("flow", 1, 400, 200), Cfg.e("source", 2, "engine", "ship", "both"), Cfg.b("igniter", false),
+                    Cfg.i("priority", 0, 3, 2), Cfg.i("breaker", 0, 400, 0), Cfg.b("tripped", false)}, extra));
             this.kind = kind;
+            this.elec = new Supply.Elec(kind.electric ? kind.battery : 2000, kind.electric ? 400 : 24);
         }
+
+        /** liquid fuel side (pipes fill its tank) and electric side (beam: the whole drive; others: the igniter) */
+        public final Supply.Burner burner = new Supply.Burner();
+        public final Supply.Elec elec;
+        private int histSync;
+
+        /** runs on FE: the Beam Thruster (old worlds), ion Smart Vector Thrusters, and any Thruster with a Thruster Lens
+         * fitted (G&G's "Focused Mode" = the ION Thruster: no fuel, no exhaust, an energy beam on FE cables) */
+        public boolean electric() { return this.kind.electric || this.lens && !this.kind.svt(); }
+
+        @Override
+        @Nullable
+        public Supply.Burner burner() { return this.electric() || this.kind.creative ? null : this.burner; }
+
+        @Override
+        public Supply.Elec elec() { return this.elec; }
+
+        @Override
+        public double output() { return this.out; }
+
+        @Override
+        public String rating() { return Supply.fmt(this.maxNewtons(), "N"); }
 
         public ThrusterTE() { this(Kind.THRUSTER); }
 
@@ -101,7 +147,6 @@ public final class Propulsion {
         double maxNewtons() {
             double n = Gizmos.Conf.thrusterNewtons * this.kind.thrust;
             n *= PROP_MUL[this.upTier(0)];
-            if (this.lens) n *= 1.15;
             if (this.oxidized) n *= 1.25;
             return n;
         }
@@ -126,7 +171,7 @@ public final class Propulsion {
             Flight fc = ship == null ? null : Flight.of(ship, t);
             Double g = fc == null ? null : fc.group(this.cfg.text("group"), t);
             if (fc != null) {
-                if (g == null && this.cfg.get("control") == 0) {         // a node-graph group / manual thruster is not the computer's to use
+                if (g == null && this.autoEngine(t)) {         // a node-graph group / manual thruster is not the computer's to use
                     double n = this.maxNewtons() * this.cfg.get("limit") / 100.0;
                     fc.capacity(t, this.push.getIndex(), n);
                     fc.engine(t, this.pos, this.push, n);
@@ -136,33 +181,45 @@ public final class Propulsion {
             if (++this.oxScan >= 20) { this.oxScan = 0; this.oxidizer = findOxidizer(this.world, this.pos); }
 
             // ---------------- wanted level
-            double want;
-            int mode = this.cfg.get("control");
-            int rs = this.redstone();
-            if (g != null) want = g;
-            else if (mode == 2) want = 1;
-            else if (mode == 1) want = rs / 15.0;
-            else if (mode == 3) want = Base.signal(this.world, this.pos, Base.freq(this.link1, this.link2)) / 15.0;
-            else want = fc != null && fc.active(t) ? fc.level(this.pos, this.push) : rs / 15.0;
-            want = MathHelper.clamp(want, 0, 1) * this.cfg.get("limit") / 100.0;
+            double want = MathHelper.clamp(this.wantLevel(fc, g, t), 0, 1) * this.cfg.get("limit") / 100.0;
 
             // ---------------- fuel / energy
-            if (want > 0.001 && Gizmos.Conf.thrustersNeedFuel) {
-                if (this.kind == Kind.BEAM) {
-                    int need = (int) Math.ceil(Gizmos.Conf.beamFePerTick * want);
-                    int got = this.energy.take(need);
-                    if (got < need) want *= got / (double) need;
+            final double asked = want;                                   // what we ask the bus for (not what a brown-out leaves us)
+            this.elec.capacity = this.electric() ? this.kind.battery : 2000;
+            this.elec.ratedV = this.electric() ? 230 : 24;               // bus nominal (an inlet's 230 V is full power, not a brown-out)
+            double watts = Gizmos.Conf.beamWatts * this.kind.watts;
+            boolean igniterPower = !this.elec.needed() || this.elec.draw(this.cfg.on("igniter") ? 50 : 0) > 0.5 || !this.cfg.on("igniter");
+            if (want > 0.001 && Gizmos.Conf.thrustersNeedFuel && !this.kind.creative) {
+                if (this.electric()) {
+                    int legacy = this.energy.take((int) Math.ceil(watts / 20 * want));      // FE left in from before
+                    if (legacy > 0) this.elec.receiveEnergy(legacy, false);
+                    if (this.elec.needed()) {
+                        double frac = this.elec.draw(watts * want);
+                        double v = this.elec.volts <= 0 ? 0 : this.elec.volts / this.elec.ratedV;      // brown-out: less volts, less push
+                        want *= frac * MathHelper.clamp(v, 0, 1);
+                    }
                 } else {
                     if (this.creativeFuel && this.fuelSlot.getItem() != Parity.CREATIVE_OX) this.creativeFuel = false;
                     this.oxidized = this.creativeFuel || this.oxFuel > 0 || this.oxidizer != null && drawOxidizer(this.world, this.oxidizer, want);
-                    double rate = Gizmos.Conf.fuelPerTick * this.kind.fuel * want * PROP_MUL[this.upTier(0)] / (this.oxidized ? 2 : 1);
-                    if (this.creativeFuel) this.fuel = Math.max(this.fuel, rate * 2);
-                    if (this.fuel < rate) this.refuel();
-                    if (this.oxFuel > 0) this.oxFuel = Math.max(0, this.oxFuel - rate);
-                    if (this.fuel < rate) want = this.fuel > 0 ? want * this.fuel / rate : 0;
-                    this.fuel = Math.max(0, this.fuel - rate);
+                    boolean solid = this.creativeFuel || this.fuel > 0 || !this.fuelSlot.isEmpty();
+                    double full = Gizmos.Conf.fuelMbPerTick * this.kind.fuel * PROP_MUL[this.upTier(0)] / (this.oxidized ? 2 : 1);
+                    double liquid = this.burner.burn(this.world, this.pos, ship, this.cfg, want, full, igniterPower, solid);
+                    if (!Double.isNaN(liquid)) want *= liquid;
+                    else {                                                   // no liquid fuel: the furnace-fuel slot (old builds keep working)
+                        double rate = Gizmos.Conf.fuelPerTick * this.kind.fuel * want * PROP_MUL[this.upTier(0)] / (this.oxidized ? 2 : 1);
+                        if (this.creativeFuel) this.fuel = Math.max(this.fuel, rate * 2);
+                        if (this.fuel < rate) this.refuel();
+                        if (this.oxFuel > 0) this.oxFuel = Math.max(0, this.oxFuel - rate);
+                        if (this.fuel < rate) want = this.fuel > 0 ? want * this.fuel / rate : 0;
+                        this.fuel = Math.max(0, this.fuel - rate);
+                    }
                 }
-            } else this.oxidized = false;
+            } else {
+                this.oxidized = false;
+                if (!this.electric() && !this.kind.creative) this.burner.burn(this.world, this.pos, ship, this.cfg, 0, 1, igniterPower, false);
+            }
+            this.elec.tick(this.world, this.pos, ship, this.cfg, this.kind.creative ? 0 : this.electric() ? watts * Math.max(0.05, asked) : this.cfg.on("igniter") ? 50 : 0);
+            if (++this.histSync >= 20) { this.histSync = 0; this.sync(); }
             this.out = (float) want;
             this.newtons = this.maxNewtons() * want;
             int q = Math.round(this.out * 20) + (this.oxidized ? 100 : 0);
@@ -170,6 +227,20 @@ public final class Propulsion {
 
             // ---------------- exhaust
             if (this.out > 0.05 && t % 5 == 0) this.exhaust(nozzle);
+        }
+
+        /** flown by the flight computer (registers its push with it) */
+        protected boolean autoEngine(long t) { return this.cfg.get("control") == 0; }
+
+        /** wanted level 0..1 before the limit */
+        protected double wantLevel(@Nullable Flight fc, @Nullable Double g, long t) {
+            int mode = this.cfg.get("control");
+            int rs = this.redstone();
+            if (g != null) return g;
+            if (mode == 2) return 1;
+            if (mode == 1) return rs / 15.0;
+            if (mode == 3) return Base.signal(this.world, this.pos, Base.freq(this.link1, this.link2)) / 15.0;
+            return fc != null && fc.active(t) ? fc.level(this.pos, this.push) : rs / 15.0;
         }
 
         private void refuel() {
@@ -185,7 +256,10 @@ public final class Propulsion {
             this.markDirty();
         }
 
-        public double plumeLength() { return this.kind.plume * (this.lens ? 1.6 : 1) * this.out * this.cfg.get("length") / 100.0; }
+        public double plumeLength() {
+            double base = this.kind == Kind.BEAM ? this.kind.plume : this.lens ? this.kind.plume * 0.75 : this.kind.plume;   // ION (lens) beam ~4.5 blocks
+            return base * this.out * this.cfg.get("length") / 100.0;
+        }
 
         /** what is in the plume: items get processed (upgrades), living things burn / get pushed */
         private void exhaust(EnumFacing nozzle) {
@@ -199,7 +273,7 @@ public final class Propulsion {
             for (Entity e : this.world.getEntitiesWithinAABB(Entity.class, box)) {
                 if (e instanceof EntityItem) this.process((EntityItem) e);
                 else if (e instanceof EntityLivingBase && this.cfg.on("damage")) {
-                    if (this.kind == Kind.BEAM) e.attackEntityFrom(DamageSource.IN_FIRE, 4);
+                    if (this.electric()) e.attackEntityFrom(DamageSource.IN_FIRE, 4);
                     else e.setFire(3);
                     e.addVelocity(d.x * 0.15 * this.out, d.y * 0.15 * this.out, d.z * 0.15 * this.out);
                     e.velocityChanged = true;
@@ -260,6 +334,8 @@ public final class Propulsion {
         // ---------------- client
         @Override
         protected void clientTick() {
+            this.elec.capacity = this.electric() ? this.kind.battery : 2000;
+            this.elec.ratedV = this.electric() ? 230 : 24;
             this.prevOut = this.out;
             if (this.out < 0.02 || !this.cfg.on("plume")) return;
             Gizmos.proxy.thrusterFx(this);
@@ -273,7 +349,7 @@ public final class Propulsion {
             Item i = held.getItem();
             if (i instanceof GItems.Upgrade) {
                 int code = ((GItems.Upgrade) i).index, u = codeKind(code);
-                if (this.kind == Kind.BEAM && u != 0) return -1;
+                if (this.electric() && u != 0) return -1;
                 if (this.world.isRemote) return 1;
                 if (this.hasUp(u)) {                                       // a higher tier swaps out the fitted one
                     boolean first = codeKind(this.up1) == u;
@@ -314,7 +390,7 @@ public final class Propulsion {
                 Base.say(p, "gizmos.msg.thruster_emptied");
                 return 1;
             }
-            if (this.kind != Kind.BEAM && (TileEntityFurnace.getItemBurnTime(held) > 0 || held.getItem() == Parity.CREATIVE_OX)) {
+            if (!this.electric() && (TileEntityFurnace.getItemBurnTime(held) > 0 || held.getItem() == Parity.CREATIVE_OX)) {
                 if (this.world.isRemote) return 1;
                 ItemStack rest = this.insertItem(0, held.copy(), false);
                 if (!p.capabilities.isCreativeMode) p.setHeldItem(net.minecraft.util.EnumHand.MAIN_HAND, rest);
@@ -343,7 +419,15 @@ public final class Propulsion {
         @Override
         public void readout(List<Line> out) {
             out.add(new Line("gizmos.read.thrust", String.format("%.1f kN", this.maxNewtons() * this.out / 1000), this.out));
-            if (this.kind == Kind.BEAM) out.add(new Line("gizmos.read.energy", this.energy.getEnergyStored() + " FE", this.energy.getEnergyStored() / (float) this.energy.getMaxEnergyStored()));
+            if (this.electric()) out.add(new Line("gizmos.read.energy", this.energy.getEnergyStored() + " FE", this.energy.getEnergyStored() / (float) this.energy.getMaxEnergyStored()));
+            if (!this.electric() && this.burner.tank.getFluidAmount() > 0)
+                out.add(new Line("gizmos.read.tank", this.burner.tank.getFluid().getLocalizedName() + " " + this.burner.tank.getFluidAmount() + "/" + this.burner.tank.getCapacity() + " mB",
+                        this.burner.tank.getFluidAmount() / (float) this.burner.tank.getCapacity()));
+            if (!this.electric()) out.add(new Line("gizmos.read.burner", this.burner.state.name().toLowerCase(java.util.Locale.ROOT)
+                    + String.format(" %.1f mB/s", this.burner.flow * 20), -1));
+            if (this.electric()) out.add(new Line("gizmos.read.power", Supply.fmt(this.elec.gotW, "W") + " @ " + Supply.fmt(this.elec.volts, "V")
+                    + (this.cfg.on("tripped") ? " TRIPPED" : this.elec.grandfathered ? " (no bus)" : ""), (float) this.elec.met));
+            if (this.electric()) { }
             else out.add(new Line("gizmos.read.fuel", (int) (this.fuel / 20) + " s + " + this.fuelSlot.getCount() + "x " + (this.fuelSlot.isEmpty() ? "-" : this.fuelSlot.getDisplayName()),
                     (float) Math.min(1, (this.fuel + this.fuelSlot.getCount() * 1600.0) / (64 * 1600.0))));
             StringBuilder s = new StringBuilder();
@@ -355,7 +439,7 @@ public final class Propulsion {
 
         // ---------------- fuel slot (hoppers, funnels)
         @Override
-        public int getSlots() { return this.kind == Kind.BEAM ? 0 : 1; }
+        public int getSlots() { return this.electric() ? 0 : 1; }
 
         @Override
         public ItemStack getStackInSlot(int slot) { return this.fuelSlot; }
@@ -390,16 +474,18 @@ public final class Propulsion {
 
         @Override
         public boolean hasCapability(Capability<?> cap, @Nullable EnumFacing f) {
-            if (cap == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) return this.kind != Kind.BEAM;
-            if (cap == CapabilityEnergy.ENERGY) return this.kind == Kind.BEAM;
+            if (cap == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY) return !this.electric();
+            if (cap == CapabilityEnergy.ENERGY) return true;
+            if (cap == net.minecraftforge.fluids.capability.CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY) return !this.electric() && (f == null || f != this.facing());
             return super.hasCapability(cap, f);
         }
 
         @Override
         @SuppressWarnings("unchecked")
         public <T> T getCapability(Capability<T> cap, @Nullable EnumFacing f) {
-            if (cap == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY && this.kind != Kind.BEAM) return (T) this;
-            if (cap == CapabilityEnergy.ENERGY && this.kind == Kind.BEAM) return (T) this.energy;
+            if (cap == CapabilityItemHandler.ITEM_HANDLER_CAPABILITY && !this.electric()) return (T) this;
+            if (cap == CapabilityEnergy.ENERGY) return (T) this.elec;
+            if (cap == net.minecraftforge.fluids.capability.CapabilityFluidHandler.FLUID_HANDLER_CAPABILITY && !this.electric() && (f == null || f != this.facing())) return (T) this.burner.tank;
             return super.getCapability(cap, f);
         }
 
@@ -417,6 +503,10 @@ public final class Propulsion {
             t.setInteger("FE", this.energy.getEnergyStored());
             Base.writeStack(t, "L1", this.link1);
             Base.writeStack(t, "L2", this.link2);
+            this.burner.save(t);
+            this.burner.saveHistory(t);
+            this.elec.save(t);
+            this.elec.saveHistory(t);
         }
 
         @Override
@@ -433,6 +523,8 @@ public final class Propulsion {
             this.energy.set(t.getInteger("FE"));
             this.link1 = Base.readStack(t, "L1");
             this.link2 = Base.readStack(t, "L2");
+            this.burner.load(t);
+            this.elec.load(t);
         }
     }
 

@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SSS",
+  "WCW"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:wool",
+   "data": 0
+  },
+  "W": {
+   "item": "minecraft:stick"
+  },
+  "C": {
+   "item": "create:ingredient",
+   "data": 10
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:copycat_integrated_sail_i",
+  "count": 3
+ }
+}

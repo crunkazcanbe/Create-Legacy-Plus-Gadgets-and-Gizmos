@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "SSS",
+  "IAI"
+ ],
+ "key": {
+  "S": {
+   "item": "minecraft:string"
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "A": {
+   "item": "create:casing",
+   "data": 0
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:arrester_wire",
+  "count": 2
+ }
+}

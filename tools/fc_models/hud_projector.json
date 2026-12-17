@@ -1,0 +1,37 @@
+{
+	"format_version": "1.21.11",
+	"credit": "Made with Blockbench",
+	"textures": {
+		"0": "createlegacygizmos:blocks/fc/hud_side",
+		"1": "createlegacygizmos:blocks/fc/hud_lens",
+		"2": "createlegacygizmos:blocks/fc/brass_top"
+	},
+	"elements": [
+		{
+			"name": "body",
+			"from": [2, 0, 3],
+			"to": [14, 7, 14],
+			"faces": {
+				"north": {"uv": [0, 0, 12, 7], "texture": "#1"},
+				"east": {"uv": [0, 0, 11, 7], "texture": "#0"},
+				"south": {"uv": [0, 0, 12, 7], "texture": "#0"},
+				"west": {"uv": [0, 0, 11, 7], "texture": "#0"},
+				"up": {"uv": [0, 0, 12, 11], "texture": "#2"},
+				"down": {"uv": [0, 0, 12, 11], "texture": "#2"}
+			}
+		},
+		{
+			"name": "lens",
+			"from": [5, 2, 2],
+			"to": [11, 6, 3],
+			"faces": {
+				"north": {"uv": [0, 0, 6, 4], "texture": "#1"},
+				"east": {"uv": [0, 0, 1, 4], "texture": "#1"},
+				"south": {"uv": [0, 0, 6, 4], "texture": "#1"},
+				"west": {"uv": [0, 0, 1, 4], "texture": "#1"},
+				"up": {"uv": [0, 0, 6, 1], "texture": "#1"},
+				"down": {"uv": [0, 0, 6, 1], "texture": "#1"}
+			}
+		}
+	]
+}

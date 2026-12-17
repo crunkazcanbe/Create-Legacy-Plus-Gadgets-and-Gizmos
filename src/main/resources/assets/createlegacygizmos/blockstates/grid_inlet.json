@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "createlegacygizmos:grid_inlet",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "createlegacygizmos:grid_inlet",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "createlegacygizmos:grid_inlet",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "createlegacygizmos:grid_inlet",
+   "y": 270
+  }
+ }
+}

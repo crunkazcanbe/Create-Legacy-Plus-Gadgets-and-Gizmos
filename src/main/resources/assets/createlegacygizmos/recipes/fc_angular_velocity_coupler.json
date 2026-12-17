@@ -1,0 +1,27 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " X ",
+  "UAU",
+  " S "
+ ],
+ "key": {
+  "X": {
+   "item": "minecraft:clock"
+  },
+  "U": {
+   "item": "createlegacygizmos:control_unit"
+  },
+  "A": {
+   "item": "create:casing",
+   "data": 0
+  },
+  "S": {
+   "item": "create:shaft"
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:angular_velocity_coupler",
+  "count": 1
+ }
+}

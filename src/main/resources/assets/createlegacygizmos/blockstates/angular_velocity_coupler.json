@@ -1,0 +1,20 @@
+{
+ "variants": {
+  "facing=north": {
+   "model": "createlegacygizmos:fc/angular_velocity_coupler",
+   "y": 0
+  },
+  "facing=east": {
+   "model": "createlegacygizmos:fc/angular_velocity_coupler",
+   "y": 90
+  },
+  "facing=south": {
+   "model": "createlegacygizmos:fc/angular_velocity_coupler",
+   "y": 180
+  },
+  "facing=west": {
+   "model": "createlegacygizmos:fc/angular_velocity_coupler",
+   "y": 270
+  }
+ }
+}

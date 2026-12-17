@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GLG",
+  "UAU"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "L": {
+   "item": "minecraft:glowstone_dust"
+  },
+  "U": {
+   "item": "createlegacygizmos:control_unit"
+  },
+  "A": {
+   "item": "create:casing",
+   "data": 0
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:hud_projector",
+  "count": 1
+ }
+}

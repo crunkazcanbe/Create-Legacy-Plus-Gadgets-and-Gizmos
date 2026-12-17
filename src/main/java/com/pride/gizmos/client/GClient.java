@@ -66,6 +66,7 @@ public class GClient extends Gizmos.Proxy {
         RenderingRegistry.registerEntityRenderingHandler(GItems.Seat.class, Renders.NoRender::new);
         Pad.register();
         MinecraftForge.EVENT_BUS.register(ParityClient.class);
+        MinecraftForge.EVENT_BUS.register(FcRenders.class);
     }
 
     @Override
@@ -88,6 +89,7 @@ public class GClient extends Gizmos.Proxy {
         ClientRegistry.bindTileEntitySpecialRenderer(Kinetics.MotorTE.class, new Renders.MachineR());
         Pad.bind();
         ParityClient.init();
+        FcRenders.bind();
     }
 
     @SubscribeEvent
@@ -102,13 +104,17 @@ public class GClient extends Gizmos.Proxy {
 
     @SubscribeEvent
     public void stitch(net.minecraftforge.client.event.TextureStitchEvent.Pre e) {
-        for (String s : new String[]{"part/stick", "part/knob", "part/jaw", "part/yoke", "part/scissor_bar", "part/trolley", "part/rope", "part/button_red", "part/button_blue", "part/screen"})
+        for (String s : new String[]{"part/stick", "part/knob", "part/jaw", "part/yoke", "part/scissor_bar", "part/trolley", "part/rope", "part/button_red", "part/button_blue", "part/screen", "part/svt_nozzle", "part/sail_cloth"})
             e.getMap().registerSprite(new net.minecraft.util.ResourceLocation(Gizmos.MODID, "blocks/" + s));
     }
 
     // ------------------------------------------------------------------ screens
     @Override
-    public void openCfg(BlockPos pos) { MC.displayGuiScreen(new Screens.CfgScreen(pos)); }
+    public void openCfg(BlockPos pos) {
+        if (MC.world.getTileEntity(pos) instanceof com.pride.gizmos.FlightControl.FcGui) { FcScreens.open(pos); return; }
+        boolean supply = MC.world.getTileEntity(pos) instanceof com.pride.gizmos.Supply.Host;
+        MC.displayGuiScreen(supply ? new SupplyScreen(pos) : new Screens.CfgScreen(pos));
+    }
 
     @Override
     public void openGraph(BlockPos pos) { MC.displayGuiScreen(new GraphScreen(pos)); }
@@ -131,6 +137,12 @@ public class GClient extends Gizmos.Proxy {
 
     @Override
     public World clientWorld() { return MC.world; }
+
+    @Override
+    public void openNavBuilder(EnumHand profileHand) { MC.displayGuiScreen(new FcScreens.NavBuilderScreen(profileHand)); }
+
+    @Override
+    public void openCalculator(EnumHand hand) { MC.displayGuiScreen(new FcScreens.CalcScreen(hand)); }
 
     @Override
     public void viewCamera(BlockPos pos) { ParityClient.view(pos); }
@@ -208,7 +220,7 @@ public class GClient extends Gizmos.Proxy {
         World w = te.getWorld();
         EnumFacing f = te.facing();
         Vec3d d = dir(w, te.getPos(), f), c = ShipSpace.center(w, te.getPos());
-        boolean mini = te.kind == Propulsion.Kind.MINI || te.kind == Propulsion.Kind.SMALL, beam = te.kind == Propulsion.Kind.BEAM;
+        boolean mini = te.kind == Propulsion.Kind.MINI || te.kind == Propulsion.Kind.SMALL, beam = te.electric();
         if (te.kind == Propulsion.Kind.CELEBRATION) {                 // rainbow plume + firework sparks
             double l = te.plumeLength();
             Vec3d m = c.add(d.scale(0.55));

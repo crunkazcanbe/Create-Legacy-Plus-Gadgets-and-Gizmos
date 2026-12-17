@@ -1,0 +1,23 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " R ",
+  "CMC",
+  " R "
+ ],
+ "key": {
+  "R": {
+   "item": "minecraft:redstone"
+  },
+  "C": {
+   "item": "minecraft:comparator"
+  },
+  "M": {
+   "item": "createlegacygizmos:computation_mechanism"
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:control_unit",
+  "count": 1
+ }
+}

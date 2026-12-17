@@ -1,0 +1,887 @@
+{
+ "specs": {
+  "flight_control_computer": {
+   "tex": [
+    "brass_side",
+    "brass_top",
+    "fcc_screen",
+    "fcc_keys",
+    "bottom_socket"
+   ],
+   "el": [
+    {
+     "name": "base",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      8,
+      16
+     ],
+     "faces": {
+      "north": "brass_side",
+      "south": "brass_side",
+      "east": "brass_side",
+      "west": "brass_side",
+      "up": "brass_top",
+      "down": "bottom_socket"
+     }
+    },
+    {
+     "name": "desk",
+     "from": [
+      1,
+      8,
+      1
+     ],
+     "to": [
+      15,
+      10,
+      9
+     ],
+     "faces": {
+      "north": "brass_side",
+      "south": "brass_side",
+      "east": "brass_side",
+      "west": "brass_side",
+      "up": "fcc_keys",
+      "down": "brass_side"
+     }
+    },
+    {
+     "name": "screen_back",
+     "from": [
+      2,
+      8,
+      9
+     ],
+     "to": [
+      14,
+      15,
+      12
+     ],
+     "faces": {
+      "north": "fcc_screen",
+      "south": "brass_side",
+      "east": "brass_side",
+      "west": "brass_side",
+      "up": "brass_side",
+      "down": "brass_side"
+     },
+     "rotation": {
+      "angle": -22.5,
+      "axis": "x",
+      "origin": [
+       8,
+       8,
+       9
+      ]
+     }
+    }
+   ]
+  },
+  "fc_controller": {
+   "tex": [
+    "andesite_band",
+    "ctl_top",
+    "bottom_socket",
+    "ctl_attitude"
+   ],
+   "el": [
+    {
+     "name": "foot",
+     "from": [
+      1,
+      0,
+      1
+     ],
+     "to": [
+      15,
+      3,
+      15
+     ],
+     "faces": {
+      "north": "andesite_band",
+      "south": "andesite_band",
+      "east": "andesite_band",
+      "west": "andesite_band",
+      "up": "ctl_top",
+      "down": "bottom_socket"
+     }
+    },
+    {
+     "name": "body",
+     "from": [
+      0,
+      3,
+      0
+     ],
+     "to": [
+      16,
+      13,
+      16
+     ],
+     "faces": {
+      "north": "ctl_attitude",
+      "south": "andesite_band",
+      "east": "andesite_band",
+      "west": "andesite_band",
+      "up": "ctl_top",
+      "down": "bottom_socket"
+     }
+    },
+    {
+     "name": "cap",
+     "from": [
+      2,
+      13,
+      2
+     ],
+     "to": [
+      14,
+      14,
+      14
+     ],
+     "faces": {
+      "north": "andesite_band",
+      "south": "andesite_band",
+      "east": "andesite_band",
+      "west": "andesite_band",
+      "up": "ctl_top",
+      "down": "andesite_band"
+     }
+    }
+   ]
+  },
+  "attitude_display": {
+   "tex": [
+    "display_side",
+    "display_top",
+    "bottom_socket"
+   ],
+   "el": [
+    {
+     "name": "base",
+     "from": [
+      1,
+      0,
+      1
+     ],
+     "to": [
+      15,
+      3,
+      15
+     ],
+     "faces": {
+      "north": "display_side",
+      "south": "display_side",
+      "east": "display_side",
+      "west": "display_side",
+      "up": "display_top",
+      "down": "bottom_socket"
+     }
+    },
+    {
+     "name": "emitter",
+     "from": [
+      5,
+      3,
+      5
+     ],
+     "to": [
+      11,
+      5,
+      11
+     ],
+     "faces": {
+      "north": "display_side",
+      "south": "display_side",
+      "east": "display_side",
+      "west": "display_side",
+      "up": "display_top",
+      "down": "display_side"
+     }
+    }
+   ]
+  },
+  "hud_projector": {
+   "tex": [
+    "hud_side",
+    "hud_lens",
+    "brass_top"
+   ],
+   "el": [
+    {
+     "name": "body",
+     "from": [
+      2,
+      0,
+      3
+     ],
+     "to": [
+      14,
+      7,
+      14
+     ],
+     "faces": {
+      "north": "hud_lens",
+      "south": "hud_side",
+      "east": "hud_side",
+      "west": "hud_side",
+      "up": "brass_top",
+      "down": "brass_top"
+     }
+    },
+    {
+     "name": "lens",
+     "from": [
+      5,
+      2,
+      2
+     ],
+     "to": [
+      11,
+      6,
+      3
+     ],
+     "faces": {
+      "north": "hud_lens",
+      "south": "hud_lens",
+      "east": "hud_lens",
+      "west": "hud_lens",
+      "up": "hud_lens",
+      "down": "hud_lens"
+     }
+    }
+   ]
+  },
+  "forward_indicator": {
+   "tex": [
+    "brass_side",
+    "forward_top"
+   ],
+   "el": [
+    {
+     "name": "plate",
+     "from": [
+      1,
+      0,
+      1
+     ],
+     "to": [
+      15,
+      3,
+      15
+     ],
+     "faces": {
+      "north": "brass_side",
+      "south": "brass_side",
+      "east": "brass_side",
+      "west": "brass_side",
+      "up": "forward_top",
+      "down": "brass_side"
+     }
+    },
+    {
+     "name": "fin",
+     "from": [
+      7,
+      3,
+      2
+     ],
+     "to": [
+      9,
+      6,
+      8
+     ],
+     "faces": {
+      "north": "brass_side",
+      "south": "brass_side",
+      "east": "brass_side",
+      "west": "brass_side",
+      "up": "brass_side",
+      "down": "brass_side"
+     }
+    }
+   ]
+  },
+  "flight_control_redstone_proxy": {
+   "tex": [
+    "proxy_side",
+    "proxy_top"
+   ],
+   "el": [
+    {
+     "name": "body",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      16,
+      16
+     ],
+     "faces": {
+      "north": "proxy_side",
+      "south": "proxy_side",
+      "east": "proxy_side",
+      "west": "proxy_side",
+      "up": "proxy_top",
+      "down": "proxy_top"
+     }
+    }
+   ]
+  },
+  "smart_vector_thruster": {
+   "tex": [
+    "svt_side",
+    "svt_top",
+    "svt_bottom"
+   ],
+   "el": [
+    {
+     "name": "housing",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      9,
+      16
+     ],
+     "faces": {
+      "north": "svt_side",
+      "south": "svt_side",
+      "east": "svt_side",
+      "west": "svt_side",
+      "up": "svt_top",
+      "down": "svt_bottom"
+     }
+    },
+    {
+     "name": "collar",
+     "from": [
+      3,
+      9,
+      3
+     ],
+     "to": [
+      13,
+      10,
+      13
+     ],
+     "faces": {
+      "north": "svt_side",
+      "south": "svt_side",
+      "east": "svt_side",
+      "west": "svt_side",
+      "up": "svt_top",
+      "down": "svt_side"
+     }
+    }
+   ]
+  },
+  "smart_vector_thruster_small": {
+   "tex": [
+    "svt_side",
+    "svt_top",
+    "svt_bottom"
+   ],
+   "el": [
+    {
+     "name": "base",
+     "from": [
+      3,
+      0,
+      3
+     ],
+     "to": [
+      13,
+      4,
+      13
+     ],
+     "faces": {
+      "north": "svt_side",
+      "south": "svt_side",
+      "east": "svt_side",
+      "west": "svt_side",
+      "up": "svt_top",
+      "down": "svt_bottom"
+     }
+    },
+    {
+     "name": "yoke_l",
+     "from": [
+      3,
+      4,
+      6
+     ],
+     "to": [
+      5,
+      10,
+      10
+     ],
+     "faces": {
+      "north": "svt_side",
+      "south": "svt_side",
+      "east": "svt_side",
+      "west": "svt_side",
+      "up": "svt_side",
+      "down": "svt_side"
+     }
+    },
+    {
+     "name": "yoke_r",
+     "from": [
+      11,
+      4,
+      6
+     ],
+     "to": [
+      13,
+      10,
+      10
+     ],
+     "faces": {
+      "north": "svt_side",
+      "south": "svt_side",
+      "east": "svt_side",
+      "west": "svt_side",
+      "up": "svt_side",
+      "down": "svt_side"
+     }
+    }
+   ]
+  },
+  "smart_vector_thruster_nozzle": {
+   "tex": [
+    "svt_nozzle_item"
+   ],
+   "el": [
+    {
+     "name": "ring",
+     "from": [
+      5,
+      0,
+      5
+     ],
+     "to": [
+      11,
+      3,
+      11
+     ],
+     "faces": {
+      "north": "svt_nozzle_item",
+      "south": "svt_nozzle_item",
+      "east": "svt_nozzle_item",
+      "west": "svt_nozzle_item",
+      "up": "svt_nozzle_item",
+      "down": "svt_nozzle_item"
+     }
+    },
+    {
+     "name": "bell",
+     "from": [
+      4,
+      3,
+      4
+     ],
+     "to": [
+      12,
+      8,
+      12
+     ],
+     "faces": {
+      "north": "svt_nozzle_item",
+      "south": "svt_nozzle_item",
+      "east": "svt_nozzle_item",
+      "west": "svt_nozzle_item",
+      "up": "svt_nozzle_item",
+      "down": "svt_nozzle_item"
+     }
+    },
+    {
+     "name": "lip",
+     "from": [
+      3,
+      8,
+      3
+     ],
+     "to": [
+      13,
+      12,
+      13
+     ],
+     "faces": {
+      "north": "svt_nozzle_item",
+      "south": "svt_nozzle_item",
+      "east": "svt_nozzle_item",
+      "west": "svt_nozzle_item",
+      "up": "svt_nozzle_item",
+      "down": "svt_nozzle_item"
+     }
+    }
+   ]
+  },
+  "copycat_integrated_sail": {
+   "tex": [
+    "sail_frame_i"
+   ],
+   "el": [
+    {
+     "name": "n",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      2,
+      1
+     ],
+     "faces": {
+      "north": "sail_frame_i",
+      "south": "sail_frame_i",
+      "east": "sail_frame_i",
+      "west": "sail_frame_i",
+      "up": "sail_frame_i",
+      "down": "sail_frame_i"
+     }
+    },
+    {
+     "name": "s",
+     "from": [
+      0,
+      0,
+      15
+     ],
+     "to": [
+      16,
+      2,
+      16
+     ],
+     "faces": {
+      "north": "sail_frame_i",
+      "south": "sail_frame_i",
+      "east": "sail_frame_i",
+      "west": "sail_frame_i",
+      "up": "sail_frame_i",
+      "down": "sail_frame_i"
+     }
+    },
+    {
+     "name": "w",
+     "from": [
+      0,
+      0,
+      1
+     ],
+     "to": [
+      1,
+      2,
+      15
+     ],
+     "faces": {
+      "north": "sail_frame_i",
+      "south": "sail_frame_i",
+      "east": "sail_frame_i",
+      "west": "sail_frame_i",
+      "up": "sail_frame_i",
+      "down": "sail_frame_i"
+     }
+    },
+    {
+     "name": "e",
+     "from": [
+      15,
+      0,
+      1
+     ],
+     "to": [
+      16,
+      2,
+      15
+     ],
+     "faces": {
+      "north": "sail_frame_i",
+      "south": "sail_frame_i",
+      "east": "sail_frame_i",
+      "west": "sail_frame_i",
+      "up": "sail_frame_i",
+      "down": "sail_frame_i"
+     }
+    }
+   ]
+  },
+  "navigation_terminal": {
+   "tex": [
+    "nav_side",
+    "brass_top",
+    "nav_screen",
+    "bottom_socket"
+   ],
+   "el": [
+    {
+     "name": "base",
+     "from": [
+      0,
+      0,
+      0
+     ],
+     "to": [
+      16,
+      7,
+      16
+     ],
+     "faces": {
+      "north": "nav_side",
+      "south": "nav_side",
+      "east": "nav_side",
+      "west": "nav_side",
+      "up": "brass_top",
+      "down": "bottom_socket"
+     }
+    },
+    {
+     "name": "screen",
+     "from": [
+      1,
+      7,
+      3
+     ],
+     "to": [
+      15,
+      9,
+      15
+     ],
+     "faces": {
+      "north": "nav_side",
+      "south": "nav_side",
+      "east": "nav_side",
+      "west": "nav_side",
+      "up": "nav_screen",
+      "down": "nav_side"
+     },
+     "rotation": {
+      "angle": 22.5,
+      "axis": "x",
+      "origin": [
+       8,
+       7,
+       9
+      ]
+     }
+    }
+   ]
+  },
+  "aerodynamic_trail_creator": {
+   "tex": [
+    "trail_side",
+    "trail_top"
+   ],
+   "el": [
+    {
+     "name": "body",
+     "from": [
+      4,
+      0,
+      4
+     ],
+     "to": [
+      12,
+      6,
+      12
+     ],
+     "faces": {
+      "north": "trail_side",
+      "south": "trail_side",
+      "east": "trail_side",
+      "west": "trail_side",
+      "up": "trail_top",
+      "down": "trail_side"
+     }
+    },
+    {
+     "name": "nozzle",
+     "from": [
+      6,
+      6,
+      6
+     ],
+     "to": [
+      10,
+      8,
+      10
+     ],
+     "faces": {
+      "north": "trail_side",
+      "south": "trail_side",
+      "east": "trail_side",
+      "west": "trail_side",
+      "up": "trail_top",
+      "down": "trail_side"
+     }
+    }
+   ]
+  },
+  "arrester_hook": {
+   "tex": [
+    "hazard",
+    "brass_side"
+   ],
+   "el": [
+    {
+     "name": "mount",
+     "from": [
+      4,
+      0,
+      3
+     ],
+     "to": [
+      12,
+      2,
+      13
+     ],
+     "faces": {
+      "north": "brass_side",
+      "south": "brass_side",
+      "east": "brass_side",
+      "west": "brass_side",
+      "up": "brass_side",
+      "down": "brass_side"
+     }
+    },
+    {
+     "name": "arm",
+     "from": [
+      7,
+      2,
+      4
+     ],
+     "to": [
+      9,
+      4,
+      14
+     ],
+     "faces": {
+      "north": "hazard",
+      "south": "hazard",
+      "east": "hazard",
+      "west": "hazard",
+      "up": "hazard",
+      "down": "hazard"
+     }
+    },
+    {
+     "name": "hook",
+     "from": [
+      6,
+      0,
+      12
+     ],
+     "to": [
+      10,
+      3,
+      14
+     ],
+     "faces": {
+      "north": "hazard",
+      "south": "hazard",
+      "east": "hazard",
+      "west": "hazard",
+      "up": "hazard",
+      "down": "hazard"
+     }
+    }
+   ]
+  },
+  "arrester_wire": {
+   "tex": [
+    "brass_side",
+    "wire_drum",
+    "hazard"
+   ],
+   "el": [
+    {
+     "name": "post",
+     "from": [
+      4,
+      0,
+      4
+     ],
+     "to": [
+      12,
+      5,
+      12
+     ],
+     "faces": {
+      "north": "hazard",
+      "south": "hazard",
+      "east": "hazard",
+      "west": "hazard",
+      "up": "brass_side",
+      "down": "hazard"
+     }
+    },
+    {
+     "name": "drum",
+     "from": [
+      3,
+      5,
+      3
+     ],
+     "to": [
+      13,
+      9,
+      13
+     ],
+     "faces": {
+      "north": "wire_drum",
+      "south": "wire_drum",
+      "east": "wire_drum",
+      "west": "wire_drum",
+      "up": "brass_side",
+      "down": "wire_drum"
+     }
+    }
+   ]
+  }
+ },
+ "tex": {
+  "brass_side": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/brass_side.png",
+  "brass_top": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/brass_top.png",
+  "fcc_screen": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/fcc_screen.png",
+  "fcc_keys": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/fcc_keys.png",
+  "bottom_socket": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/bottom_socket.png",
+  "andesite_band": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/andesite_band.png",
+  "ctl_top": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/ctl_top.png",
+  "ctl_attitude": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/ctl_attitude.png",
+  "display_side": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/display_side.png",
+  "display_top": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/display_top.png",
+  "hud_side": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/hud_side.png",
+  "hud_lens": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/hud_lens.png",
+  "forward_top": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/forward_top.png",
+  "proxy_side": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/proxy_side.png",
+  "proxy_top": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/proxy_top.png",
+  "svt_side": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/svt_side.png",
+  "svt_top": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/svt_top.png",
+  "svt_bottom": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/svt_bottom.png",
+  "svt_nozzle_item": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/part/svt_nozzle.png",
+  "sail_frame_i": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/sail_frame_i.png",
+  "nav_side": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/nav_side.png",
+  "nav_screen": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/nav_screen.png",
+  "trail_side": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/trail_side.png",
+  "trail_top": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/trail_top.png",
+  "hazard": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/hazard.png",
+  "wire_drum": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/../src/main/resources/assets/createlegacygizmos/textures/blocks/fc/wire_drum.png"
+ },
+ "out": "/home/user/mc-mods/createlegacy-gizmos-1122/tools/fc_models"
+}

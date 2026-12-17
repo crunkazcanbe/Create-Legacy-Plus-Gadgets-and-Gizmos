@@ -97,9 +97,36 @@ public final class Control {
         }
     }
 
-    public static class ControllerTE extends AeroBlocks.HelmTE implements Cfg.Holder, Base.Readable, Ghost.Holder {
+    public static class ControllerTE extends AeroBlocks.HelmTE implements Cfg.Holder, Base.Readable, Ghost.Holder, Supply.Host {
         public final Cfg cfg = new Cfg(Cfg.b("hover", true), Cfg.b("level", true), Cfg.b("heading", true), Cfg.b("altitude", false),
-                Cfg.i("speed", 2, 60, 14), Cfg.i("climb", 1, 30, 6), Cfg.i("dac", 1, 15, 15), Cfg.b("trails", false));
+                Cfg.i("speed", 2, 60, 14), Cfg.i("climb", 1, 30, 6), Cfg.i("dac", 1, 15, 15), Cfg.b("trails", false),
+                Cfg.i("priority", 0, 3, 3), Cfg.i("breaker", 0, 400, 0), Cfg.b("tripped", false));
+        /** the flight computer runs on the ship's bus (150 W); without power it stops flying the ship */
+        public final Supply.Elec elec = new Supply.Elec(3000, 24);
+        public boolean computerPowered = true;
+
+        @Override
+        public boolean hasCapability(net.minecraftforge.common.capabilities.Capability<?> cap, @javax.annotation.Nullable EnumFacing f) {
+            return cap == net.minecraftforge.energy.CapabilityEnergy.ENERGY || super.hasCapability(cap, f);
+        }
+
+        @Override
+        @SuppressWarnings("unchecked")
+        public <T> T getCapability(net.minecraftforge.common.capabilities.Capability<T> cap, @javax.annotation.Nullable EnumFacing f) {
+            return cap == net.minecraftforge.energy.CapabilityEnergy.ENERGY ? (T) this.elec : super.getCapability(cap, f);
+        }
+
+        @Override
+        public Supply.Burner burner() { return null; }
+
+        @Override
+        public Supply.Elec elec() { return this.elec; }
+
+        @Override
+        public double output() { return this.computerPowered ? 1 : 0; }
+
+        @Override
+        public String rating() { return Supply.fmt(Gizmos.Conf.computerWatts, "W"); }
         /** DAC: per key (W S A D Space X Boost) two frequency items */
         public final ItemStack[] ghosts = new ItemStack[14];
         final Base.LinkOut links = new Base.LinkOut();
@@ -135,9 +162,18 @@ public final class Control {
             if (this.world.isRemote) return;
             long t = this.world.getTotalWorldTime();
             PhysicsObject ship = GizmoBridge.ship(this.world, this.pos);
+            this.elec.tick(this.world, this.pos, ship, this.cfg, Gizmos.Conf.computerWatts);
+            boolean was = this.computerPowered;
+            this.computerPowered = !this.elec.needed() || this.elec.draw(Gizmos.Conf.computerWatts) > 0.9;
+            if (was != this.computerPowered) {
+                this.world.playSound(null, this.pos, this.computerPowered ? net.minecraft.init.SoundEvents.BLOCK_NOTE_CHIME : net.minecraft.init.SoundEvents.BLOCK_NOTE_BASS,
+                        net.minecraft.util.SoundCategory.BLOCKS, 1.0F, this.computerPowered ? 1.5F : 0.5F);
+                this.sync();
+            }
             if (ship != null) {
                 if (GizmoBridge.keys(this) < 0 && t - this.remoteTick < 6) GizmoBridge.reportKeys(ship, t, this.remoteKeys);
                 Flight fc = Flight.of(ship, t);
+                if (!this.computerPowered) fc.noPowerTick = t;
                 fc.controllerTick = this.cfg.on("hover") || k >= 0 ? t : fc.controllerTick;
                 fc.keys = GizmoBridge.shipKeys(ship, t);
                 fc.hover = this.cfg.on("hover");
@@ -201,6 +237,7 @@ public final class Control {
         public void readout(List<Line> out) {
             int k = this.keysNow();
             out.add(new Line("gizmos.read.pilot", k < 0 ? "-" : keyNames(k), -1));
+            out.add(new Line("gizmos.read.computer", this.computerPowered ? (this.elec.grandfathered ? "on (no bus)" : "on " + Supply.fmt(this.elec.gotW, "W")) : "NO POWER", (float) this.elec.met));
         }
 
         @Override
@@ -209,6 +246,9 @@ public final class Control {
             tag.setTag("Cfg", this.cfg.write());
             for (int i = 0; i < this.ghosts.length; i++) Base.writeStack(tag, "G" + i, this.ghosts[i]);
             tag.setInteger("RemoteKeys", this.remoteKeys);
+            this.elec.save(tag);
+            this.elec.saveHistory(tag);
+            tag.setBoolean("CompOn", this.computerPowered);
         }
 
         @Override
@@ -216,22 +256,35 @@ public final class Control {
             super.load(tag);
             this.cfg.read(tag.getCompoundTag("Cfg"));
             for (int i = 0; i < this.ghosts.length; i++) this.ghosts[i] = Base.readStack(tag, "G" + i);
+            this.elec.load(tag);
+            this.computerPowered = !tag.hasKey("CompOn") || tag.getBoolean("CompOn");
         }
     }
 
     /** the pilot HUD numbers (see Net.Hud) */
     static float[] hudData(Flight f, PhysicsObject ship) {
         double thrust = 0, cap = 0, fuel = 0;
-        int n = 0;
+        int n = 0, flameouts = 0, low = 0, starved = 0, unpowered = 0;
+        boolean computer = true;
         for (TileEntity te : nl.melonstudios.create.aeronautics.AeroShips.shipTiles(ship)) {
+            if (te instanceof ControllerTE && !((ControllerTE) te).computerPowered) computer = false;
+            if (te instanceof FlightControl.FccTE && !((FlightControl.FccTE) te).powered) computer = false;
             if (!(te instanceof Propulsion.ThrusterTE)) continue;
             Propulsion.ThrusterTE th = (Propulsion.ThrusterTE) te;
             thrust += th.newtonsNow();
             cap += th.maxNewtons();
-            if (th.kind != Propulsion.Kind.BEAM) { fuel += Math.min(1, (th.fuel + th.fuelSlot.getCount() * 1600.0) / (64 * 1600.0)); n++; }
+            if (!th.electric()) {
+                double liquid = th.burner.tank.getFluidAmount() / (double) th.burner.tank.getCapacity();
+                fuel += Math.max(liquid, Math.min(1, (th.fuel + th.fuelSlot.getCount() * 1600.0) / (64 * 1600.0)));
+                n++;
+                if (th.burner.state == Supply.BurnState.FLAMEOUT) flameouts++;
+                else if (th.burner.state == Supply.BurnState.LOW) low++;
+                else if (th.burner.state == Supply.BurnState.STARVED) starved++;
+            } else if (th.elec.met < 0.5 && th.out > 0) unpowered++;
         }
         return new float[]{(float) f.alt, (float) f.speed, (float) f.vs, (float) ((f.heading + 360) % 360), (float) f.pitch, (float) f.roll,
-                (float) (cap <= 0 ? 0 : thrust / cap * 100), (float) (n == 0 ? -1 : fuel / n * 100), f.holdAlt ? 1 : 0, (float) f.altTarget, f.running ? 1 : 0, f.autoVel != null ? 1 : 0};
+                (float) (cap <= 0 ? 0 : thrust / cap * 100), (float) (n == 0 ? -1 : fuel / n * 100), f.holdAlt ? 1 : 0, (float) f.altTarget, f.running ? 1 : 0, f.autoVel != null ? 1 : 0,
+                flameouts, low, starved, unpowered, computer ? 1 : 0};
     }
 
     static String keyNames(int k) {
@@ -495,7 +548,7 @@ public final class Control {
             double sum = 0;
             int n = 0;
             for (TileEntity te : nl.melonstudios.create.aeronautics.AeroShips.shipTiles(this.shipNow)) {
-                if (te instanceof Propulsion.ThrusterTE && ((Propulsion.ThrusterTE) te).kind != Propulsion.Kind.BEAM) {
+                if (te instanceof Propulsion.ThrusterTE && !((Propulsion.ThrusterTE) te).electric()) {
                     Propulsion.ThrusterTE th = (Propulsion.ThrusterTE) te;
                     sum += Math.min(1, (th.fuel + th.fuelSlot.getCount() * 1600.0) / (64 * 1600.0));
                     n++;

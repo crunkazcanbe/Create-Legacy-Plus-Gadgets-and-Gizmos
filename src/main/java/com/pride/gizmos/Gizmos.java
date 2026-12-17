@@ -78,6 +78,19 @@ public class Gizmos {
         @Config.Comment("Powered zipline: motor acceleration (m/s^2) and top speed (m/s)")
         public static double ziplineAccel = 6, ziplineMaxSpeed = 14;
 
+        @Config.Comment("mB per tick a full-throttle Thruster burns at impulse 1.0, 100 % mixture (kerosene 1.25 = 0.4 mB/t = 480 mB/min; mini x0.4)")
+        public static double fuelMbPerTick = 0.5;
+        @Config.Comment("Extra liquid fuels: 'fluid name fragment=impulse' (kerosene = 1.25, diesel = 1.0, ethanol = 0.8)")
+        public static String[] extraFuels = {};
+        @Config.Comment("Electric machines (ion/beam thruster, servo/vector bearings, controllers) need power from a bus. Machines placed before supply lines existed keep running until a supply is fitted on their ship")
+        public static boolean machinesNeedPower = true;
+        @Config.Comment("Watts: beam (ion) thruster at full output")
+        public static double beamWatts = 8000;
+        @Config.Comment("Watts: a flight controller / advanced controller computer")
+        public static double computerWatts = 150;
+        @Config.Comment("Watts: a servo / vector / aileron bearing while it moves")
+        public static double servoWatts = 1200;
+
         @Config.Comment("Log the flight computer's numbers every few seconds (debugging)")
         public static boolean debugFlight = false;
 
@@ -87,6 +100,8 @@ public class Gizmos {
     @Mod.EventHandler
     public void preInit(FMLPreInitializationEvent e) {
         MinecraftForge.EVENT_BUS.register(this);
+        MinecraftForge.EVENT_BUS.register(new Supply.Events());
+        if (net.minecraftforge.fml.common.Loader.isModLoaded("powergrid")) GBlocks.ALL.add(PgInlet.make());
         GItems.THRUSTER_LENS = item(new GItems.Tip("gizmos.tip.lens"), "thruster_lens");
         for (int i = 0; i < 16; i++) {                       // G&G names: propulsion_upgrade_tN, processing_upgrade_<kind>_tN
             int k = i & 3, tier = (i >> 2) + 1;
@@ -109,8 +124,11 @@ public class Gizmos {
         Extras.MANIFEST = item(new Extras.Manifest(), "shipping_manifest");
         Extras.TABLET = item(new Extras.Tablet(), "smart_tablet");
         Parity.items();
+        FlightControl.init();
 
         GameRegistry.registerTileEntity(Propulsion.ThrusterTE.class, new ResourceLocation(MODID, "thruster"));
+        GameRegistry.registerTileEntity(Supply.InletTE.class, new ResourceLocation(MODID, "power_inlet"));
+        if (net.minecraftforge.fml.common.Loader.isModLoaded("powergrid")) GameRegistry.registerTileEntity(PgInlet.tile(), new ResourceLocation(MODID, "grid_inlet"));
         GameRegistry.registerTileEntity(Propulsion.MiniThrusterTE.class, new ResourceLocation(MODID, "mini_thruster"));
         GameRegistry.registerTileEntity(Propulsion.BeamThrusterTE.class, new ResourceLocation(MODID, "beam_thruster"));
         GameRegistry.registerTileEntity(Propulsion.RcsTE.class, new ResourceLocation(MODID, "rcs_thruster"));
@@ -167,6 +185,7 @@ public class Gizmos {
     public void init(FMLInitializationEvent e) {
         proxy.init();
         Parity.sequenced();
+        FlightControl.sequenced();
     }
 
     @SubscribeEvent
@@ -201,6 +220,7 @@ public class Gizmos {
         e.registerStress(GBlocks.GANTRY_SHAFT, 1F);
         e.registerStress(GBlocks.BELT_WHEEL, 0.5F);
         e.registerCapacity(GBlocks.MOTOR, (float) Conf.motorCapacity);
+        FlightControl.stress(e);
     }
 
     @SubscribeEvent
@@ -234,6 +254,10 @@ public class Gizmos {
 
         /** look through the Camera at pos */
         public void viewCamera(BlockPos pos) { }
+
+        public void openNavBuilder(EnumHand profileHand) { }
+
+        public void openCalculator(EnumHand hand) { }
 
         public void thrusterFx(Propulsion.ThrusterTE te) { }
 

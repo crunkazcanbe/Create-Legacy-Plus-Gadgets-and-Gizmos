@@ -1,0 +1,24 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  " W ",
+  "IAI"
+ ],
+ "key": {
+  "W": {
+   "item": "minecraft:wool",
+   "data": 0
+  },
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "A": {
+   "item": "create:casing",
+   "data": 0
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:aerodynamic_trail_creator",
+  "count": 1
+ }
+}

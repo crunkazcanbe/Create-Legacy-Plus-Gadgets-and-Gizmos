@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "IUD",
+  " B "
+ ],
+ "key": {
+  "I": {
+   "item": "minecraft:iron_ingot"
+  },
+  "U": {
+   "item": "createlegacygizmos:control_unit"
+  },
+  "D": {
+   "item": "minecraft:diamond"
+  },
+  "B": {
+   "item": "create:ingredient",
+   "data": 10
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:flight_control_tool_gun",
+  "count": 1
+ }
+}

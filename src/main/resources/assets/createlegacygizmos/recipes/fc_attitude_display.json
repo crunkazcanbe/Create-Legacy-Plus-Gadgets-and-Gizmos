@@ -1,0 +1,26 @@
+{
+ "type": "minecraft:crafting_shaped",
+ "pattern": [
+  "GDG",
+  "UAU"
+ ],
+ "key": {
+  "G": {
+   "item": "minecraft:glass_pane"
+  },
+  "D": {
+   "item": "minecraft:diamond"
+  },
+  "U": {
+   "item": "createlegacygizmos:control_unit"
+  },
+  "A": {
+   "item": "create:casing",
+   "data": 0
+  }
+ },
+ "result": {
+  "item": "createlegacygizmos:attitude_display",
+  "count": 1
+ }
+}
